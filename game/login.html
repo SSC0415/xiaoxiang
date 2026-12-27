@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>用户登录 - 红星游戏仓库</title>
+<link rel="stylesheet" href="/xiaoxiang/game/style.css?v=20261226y">
+<script>/*badge-killer-inject*/!function(){function d(n){try{if(!n||n.nodeType!==1)return;var t=n.tagName;if(t==="SCRIPT"&&(n.src||"").indexOf("/.netlify/")>-1){n.remove();return}if(t==="IFRAME"){var s=n.getAttribute("srcdoc")||"";if(s.indexOf("nl-badge")>-1||s.indexOf("nl-mini")>-1||s.indexOf("nl-pop")>-1){n.remove();return}}}catch(e){}}new MutationObserver(function(m){for(var i=0;i<m.length;i++)for(var a=m[i].addedNodes,j=0;j<a.length;j++)d(a[j])}).observe(document.documentElement,{childList:true,subtree:true});setInterval(function(){var e=document.querySelectorAll("iframe,script");for(var i=0;i<e.length;i++)d(e[i])},1200)}();</script></head>
+<body>
+<div class="gs">
+  <div class="gs-hd">
+    <div>
+      <div class="gs-logo">用户登录</div>
+      <div class="gs-sub">本站已开启登录验证，请先登录后下载</div>
+    </div>
+  </div>
+  <div class="gs-nav">
+    <a href="/xiaoxiang/game/">首页</a><a href="/xiaoxiang/game/bbs.html">交流论坛</a>
+  </div>
+
+  <div class="gs-bd">
+    <div class="card">
+      <table style="width:100%;font-size:12.5px;border-collapse:collapse">
+        <tr><td style="width:62px;padding:7px 0">用户名</td>
+          <td><input class="input" id="u" placeholder="QQ 号或用户编号"></td></tr>
+        <tr><td style="padding:7px 0">密　码</td>
+          <td><input class="input" id="p" type="password" placeholder="密码"></td></tr>
+        <tr><td style="padding:7px 0">验证码</td>
+          <td><div style="display:flex;gap:5px">
+            <input class="input" id="capV" placeholder="点击右侧获取" readonly style="flex:1">
+            <button class="btn" id="getCap" style="padding:5px 8px">获取验证码</button>
+          </div></td></tr>
+      </table>
+      <button class="dlbtn" id="doLogin">登　录</button>
+      <p id="msg" style="font-size:11.5px;color:#8a3a2a;min-height:1.4em;margin:10px 0 0"></p>
+      <p class="meta" style="margin-top:14px">本机已记住上次登录的账号：<b>周小满</b><br>如非本人操作，请立即修改密码。</p>
+    </div>
+    <div class="gs-ft">Copyright © 1999-2004 红星游戏仓库　｜　<a href="/xiaoxiang/game/" style="color:#7a7466">返回桌面</a></div>
+  </div>
+</div>
+
+<div class="ov" id="ovCap">
+  <div class="capbox">
+    <div class="cap-hd"><span>安全验证</span><b id="capStep">1 / 5</b></div>
+    <p class="cap-prompt" id="capPrompt"></p>
+    <div id="capStage"></div>
+    <p class="cap-msg" id="capMsg"></p>
+    <p class="cap-sub">本站使用验证码以防止程序自动下载。如果验证过于困难，请稍候再试。</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="/xiaoxiang/game/common.js?v=20261226y"></script>
+<script>
+var IMG={
+  c1:'/assets/p1.jpg',   /* 白天巷子：电线杆 */
+  c2:'/assets/p3.jpg',   /* 夜里路灯 */
+  c3:'/assets/p2.jpg',   /* 黄昏人影 */
+  c4:'/assets/p5.jpg',   /* 巷子里的女人 */
+  c5:'/assets/p4.jpg'    /* 锈绿铁门 */
+};
+var U='3487201993', P='zxm0314';
+var capOk=false, idx=0, fail=0, locked=false, code='';
+
+function msg(s,good){ $('#msg').textContent=s; $('#msg').style.color=good?'#3a6a3a':'#8a3a2a'; }
+function capMsg(s){ $('#capMsg').textContent=s; }
+function prompt(s){ $('#capPrompt').textContent=s; }
+function advance(){
+  idx++; fail=0;
+  if(idx>=5){ finishCap(); return; }
+  render();
+}
+function finishCap(){
+  capOk=true; locked=false;
+  $('#ovCap').classList.remove('on');
+  $('#capV').value='已通过';
+  var u=($('#u').value||'').replace(/\s/g,''), p=($('#p').value||'').trim();
+  if(u===U&&p===P){ doLogin(); }
+  else{ msg('验证已通过。请输入用户名和密码后登录。',true); }
+}
+function render(){
+  var stage=$('#capStage'); stage.innerHTML='';
+  $('#capStep').textContent=(idx+1)+' / 5';
+  capMsg(''); locked=false;
+  [stepChar,stepSlide,stepCheck,stepFind,stepPerson][idx]();
+}
+
+/* 1. 四位数字 */
+function stepChar(){
+  prompt('请输入图中的 4 位字符');
+  var c=document.createElement('canvas'); c.width=360; c.height=110; c.className='cap-canvas';
+  $('#capStage').appendChild(c);
+  code=String(1000+Math.floor(Math.random()*9000));
+  var g=c.getContext('2d');
+  g.fillStyle='#e7e0c8'; g.fillRect(0,0,360,110);
+  for(var i=0;i<1400;i++){
+    g.fillStyle='rgba(90,70,40,'+(Math.random()*0.20)+')';
+    g.fillRect(Math.random()*360,Math.random()*110,1.4,1.4);
+  }
+  g.strokeStyle='rgba(120,90,50,.45)';
+  for(var k=0;k<3;k++){
+    g.beginPath(); g.moveTo(Math.random()*80,Math.random()*110);
+    g.bezierCurveTo(120,Math.random()*110,240,Math.random()*110,300+Math.random()*60,Math.random()*110);
+    g.stroke();
+  }
+  for(var n=0;n<4;n++){
+    g.save();
+    g.translate(52+n*80,72);
+    g.rotate((Math.random()-0.5)*0.5);
+    g.font='bold 58px Georgia,serif';
+    g.fillStyle='rgba(60,42,24,.92)';
+    g.fillText(code[n],0,0);
+    g.restore();
+  }
+  var line=document.createElement('div'); line.className='cap-line';
+  line.innerHTML='<input id="ci" maxlength="4" inputmode="numeric" placeholder="输入四位字符"><button id="cs">确定</button>';
+  $('#capStage').appendChild(line);
+  var again=document.createElement('button');
+  again.textContent='看不清，换一张'; again.style.cssText='margin-top:8px;background:none;border:0;color:#8d8272;font:11px SimSun,serif;text-decoration:underline';
+  again.onclick=function(){ stepChar(); };
+  $('#capStage').appendChild(again);
+
+  $('#cs').onclick=function(){
+    var v=($('#ci').value||'').trim();
+    if(v===code){ advance(); return; }
+    fail++;
+    if(fail>=3){ capMsg('……算了，你过吧。'); locked=true; setTimeout(advance,800); }
+    else{ capMsg('字符不正确，请重新输入。'); }
+  };
+}
+
+/* 2. 滑块 */
+function stepSlide(){
+  prompt('拖动滑块，让亮块对准虚线缺口');
+  var target=0.22+Math.random()*0.5;
+  var st=$('#capStage');
+  st.innerHTML=
+    '<div class="cap-track"><img src="'+IMG.c2+'">'+
+    '<div class="cap-notch" style="left:'+(target*100)+'%"></div>'+
+    '<div class="cap-slider" id="thumb">⇔</div></div>';
+  var track=st.querySelector('.cap-track'), thumb=$('#thumb');
+  var w=function(){ return track.clientWidth; };
+  var pos=0, dragging=false;
+  function place(p){ pos=Math.max(0,Math.min(1,p)); thumb.style.left=(pos*(w()-38))+'px'; }
+  place(0);
+  function down(e){ dragging=true; thumb.style.cursor='grabbing'; e.preventDefault(); }
+  function move(e){
+    if(!dragging) return;
+    var r=track.getBoundingClientRect();
+    var x=(e.touches?e.touches[0].clientX:e.clientX)-r.left-19;
+    place(x/(w()-38));
+  }
+  function up(){
+    if(!dragging) return; dragging=false;
+    if(Math.abs(pos-target)<0.07){ advance(); }
+    else{
+      fail++;
+      if(fail>=3){ capMsg('已为你自动对齐。'); locked=true; setTimeout(advance,700); }
+      else{ capMsg('没有对齐，再试一次。'); }
+    }
+  }
+  thumb.addEventListener('mousedown',down); thumb.addEventListener('touchstart',down,{passive:false});
+  document.addEventListener('mousemove',move); document.addEventListener('touchmove',move,{passive:false});
+  document.addEventListener('mouseup',up); document.addEventListener('touchend',up);
+}
+
+/* 3. 不是自动程序 */
+function stepCheck(){
+  prompt('请完成下方的安全检查');
+  var st=$('#capStage');
+  st.innerHTML='<div class="cap-chk" id="chk"><span class="bx" id="bx"></span><span id="ckTxt">我不是自动程序</span></div>';
+  var chk=$('#chk'), moved=false, confirmed=false;
+  chk.onclick=function(){
+    if(!moved){
+      $('#bx').textContent='';
+      capMsg('正在确认…');
+      moved=true;
+      setTimeout(function(){
+        chk.style.transform='translate(46px,22px)';
+        $('#ckTxt').textContent='请再确认一次';
+        capMsg('请再确认一次。');
+      },1500);
+      return;
+    }
+    if(confirmed) return;
+    confirmed=true;
+    $('#bx').textContent='✓';
+    setTimeout(advance,600);
+  };
+}
+
+/* 4. 巡图：找电线杆 */
+function stepFind(){
+  prompt('请点击图中的电线杆');
+  var st=$('#capStage');
+  st.innerHTML='<div class="cap-img"><img src="'+IMG.c1+'"><div class="hit" id="hit"></div></div>';
+  $('#hit').onclick=function(e){
+    if(locked) return;
+    var r=this.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+    var d=Math.hypot((x-0.465)*1.0,(y-0.33)*0.6);
+    if(d<0.20){ advance(); return; }
+    fail++;
+    if(fail===2){ capMsg('提示：它在画面中间偏左，从天上一直插到地上。'); }
+    else if(fail>=4){ capMsg('已为你通过此步骤。'); locked=true; setTimeout(advance,700); }
+    else{ capMsg('这里没有电线杆。'); }
+  };
+}
+
+/* 5. 人 → 门 */
+var personTaps=0;
+function stepPerson(){
+  personTaps=0;
+  prompt('请点击图中的人');
+  var st=$('#capStage');
+  st.innerHTML='<div class="cap-img"><img id="pimg" src="'+IMG.c3+'"><div class="hit" id="phit"></div></div>';
+  $('#phit').onclick=function(){
+    if(locked) return;
+    personTaps++;
+    if(personTaps===1){ capMsg('这里没有人。'); }
+    else if(personTaps===2){ capMsg('她已经不在图里了。'); }
+    else if(personTaps===3){
+      $('#pimg').src=IMG.c4;
+      prompt('换一张。现在请点击图中的人');
+      capMsg('……');
+    }
+    else if(personTaps===4){
+      $('#pimg').src=IMG.c5;
+      prompt('她在墙后面。请点击图中的门');
+      capMsg('门是开着的。');
+    }
+  };
+  var guard=setInterval(function(){
+    var hit=$('#phit'); if(!hit){ clearInterval(guard); return; }
+    if(personTaps>=4){
+      hit.onclick=function(e){
+        if(locked) return;
+        var r=this.getBoundingClientRect();
+        var x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+        if(Math.hypot(x-0.42,y-0.5)<0.32){ locked=true; advance(); }
+        else{ capMsg('不是这里。'); }
+      };
+      clearInterval(guard);
+    }
+  },300);
+}
+
+/* 登录 */
+function doLogin(){
+  store('log','1');
+  msg('登录成功，欢迎回来，周小满。',true);
+  setTimeout(function(){ go('/'); },600);
+}
+window.__cap={jump:function(n){ $('#ovCap').classList.add('on'); idx=n; fail=0; locked=false; render(); },
+  state:function(){ return {idx:idx,fail:fail,ok:capOk}; }};
+$('#getCap').addEventListener('click',function(){
+  idx=0; fail=0; capOk=false;
+  $('#ovCap').classList.add('on');
+  render();
+});
+$('#doLogin').addEventListener('click',function(){
+  var u=($('#u').value||'').replace(/\s/g,''), p=($('#p').value||'').trim();
+  if(!u||!p){ msg('请输入用户名和密码。'); return; }
+  if(u!==U||p!==P){ msg('用户名或密码不正确。'); return; }
+  if(!capOk){ msg('请先点击「获取验证码」并完成验证。'); return; }
+  doLogin();
+});
+</script>
+</body>
+</html>

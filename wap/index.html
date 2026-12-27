@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>老照片 wap.oldphoto.cn</title>
+<link rel="stylesheet" href="/xiaoxiang/wap/style.css?v=20261226y">
+<script>/*badge-killer-inject*/!function(){function d(n){try{if(!n||n.nodeType!==1)return;var t=n.tagName;if(t==="SCRIPT"&&(n.src||"").indexOf("/.netlify/")>-1){n.remove();return}if(t==="IFRAME"){var s=n.getAttribute("srcdoc")||"";if(s.indexOf("nl-badge")>-1||s.indexOf("nl-mini")>-1||s.indexOf("nl-pop")>-1){n.remove();return}}}catch(e){}}new MutationObserver(function(m){for(var i=0;i<m.length;i++)for(var a=m[i].addedNodes,j=0;j<a.length;j++)d(a[j])}).observe(document.documentElement,{childList:true,subtree:true});setInterval(function(){var e=document.querySelectorAll("iframe,script");for(var i=0;i<e.length;i++)d(e[i])},1200)}();</script></head>
+<body style="background:#c9d2c2">
+<div class="wap">
+  <div class="wap-hd">老照片 · WAP版　wap.oldphoto.cn</div>
+  <div class="wap-bd">
+    <p style="margin:0 0 10px;color:#4a5a44">一个存放旧照片的地方。1999 年开站，2007 年停止更新。</p>
+    <p style="margin:0 0 10px;color:#3a4a34;font-size:11.5px;line-height:1.95">
+      本站最初是给手机用户看照片用的。2000 年前后流量很贵，一张图要压到 8KB 以下，所以这里的照片都很糊。<br>
+      2010 年以后没有人再上传了，但服务器一直开着，因为付费的人一次付了十年。
+    </p>
+    <p style="margin:0 0 6px">· 按编号检索</p>
+    <div style="display:flex;gap:6px;margin:0 0 12px">
+      <input id="no" inputmode="numeric" placeholder="输入编号，如 314"
+        style="flex:1;min-width:0;padding:7px;border:1px solid #7a8a72;background:#eef3e8;font:13px SimSun,serif">
+      <button id="find" style="padding:7px 10px;border:1px solid #7a8a72;background:#d8e0d0;font:12px SimSun,serif">检索</button>
+    </div>
+    <p id="res" style="color:#7a3a2a;min-height:1.4em;margin:0 0 10px"></p>
+    <a href="/xiaoxiang/wap/overlay.html">· 叠图台（内测：把两张连拍叠起来看）</a>
+    <a href="/xiaoxiang/wap/found.html">· 寻人启事（2007-08-12 置顶）</a>
+    <a data-tip="1" href="/xiaoxiang/wap/">· 最新上传（已停止更新）</a>
+    <a data-tip="2" href="/xiaoxiang/wap/">· 关于本站</a>
+    <a href="/xiaoxiang/bbs/">· 友情链接：芜湖同城论坛</a>
+    <a href="/xiaoxiang/qzone/">· 友情链接：我的空间</a>
+
+    <div style="margin-top:16px;font-size:11px;color:#3a4a34;line-height:1.95">
+      <p style="margin:0 0 8px"><b>关于编号</b></p>
+      <p style="margin:0 0 8px">本站在 2003 年换过一次存储，编号规则变了。<br>
+      2003 年之前的照片按"上传顺序"编号，1 到 99999；<br>
+      2003 年之后按"拍摄日期"编号，格式是 月日 + 序号，比如 8 月 11 日第 4 张是 081104。</p>
+      <p style="margin:0 0 8px">所以你输入 314，跳出来的不一定是 2003 年之后那批。<br>
+      有时候是我们自己搞混了。有时候不是。</p>
+      <p style="margin:0 0 8px"><b>关于最近的一批上传</b></p>
+      <p style="margin:0 0 8px">2007 年 8 月 11 日到 12 日，有一个用户连续上传了 2 张照片，然后账号就再没登录过。<br>
+      这两张照片的编号我们都查不到——系统里显示"未分配"。<br>
+      站长手动把它们编成了 314 和 315。<br>
+      他说，因为除了这两个数字，别的都不合适。</p>
+    </div>
+
+    <p style="margin-top:18px;font-size:10.5px;color:#6a7a62">本站仅支持文字与低分辨率图片。<br>部分照片因存储介质损坏已无法显示。<br>访问人数 000314</p>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/xiaoxiang/wap/common.js?v=20261226y"></script>
+<script>
+function find(){
+  var v=($('#no').value||'').replace(/\D/g,'');
+  if(!v){ $('#res').textContent='请输入编号。'; return; }
+  if(v==='314'){ go('/314.html'); return; }
+  if(v==='315'){ go('/315.html'); return; }
+  $('#res').textContent='没有这张照片。或者它已经被删了。';
+}
+$('#find').addEventListener('click',find);
+$('#no').addEventListener('keydown',function(e){ if(e.key==='Enter') find(); });
+document.addEventListener('click',function(e){
+  var a=e.target.closest('[data-tip]'); if(!a) return;
+  toast('该栏目已损坏。');
+});
+</script>
+</body>
+</html>

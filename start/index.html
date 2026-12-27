@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>小巷角落命案</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;
+  font-family:"SimSun","宋体",serif;color:#e8dfc9}
+#app{position:fixed;inset:0}
+.scr{position:absolute;inset:0;display:none;overflow:auto}
+.scr.on{display:flex;flex-direction:column;align-items:center;justify-content:center}
+/* 红屏 */
+#sRed{background:radial-gradient(circle at 50% 40%,#8d120c,#3c0603 70%,#170200);cursor:pointer}
+#sRed img.t{width:min(88vw,430px);mix-blend-mode:screen;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 58%,transparent 82%);
+  mask-image:radial-gradient(ellipse at center,#000 58%,transparent 82%);
+  filter:contrast(1.15) saturate(1.1) drop-shadow(0 0 30px rgba(255,40,20,.55))}
+#sRed img.e{width:min(40vw,150px);margin-top:6px;mix-blend-mode:screen;opacity:.92;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 46%,transparent 76%);
+  mask-image:radial-gradient(ellipse at center,#000 46%,transparent 76%);animation:blink 3.4s infinite}
+@keyframes blink{0%,88%{opacity:.9}92%{opacity:.15}96%{opacity:.85}}
+#sRed .line{margin-top:16px;font-size:12px;letter-spacing:.34em;color:#ffd9d0;opacity:0;
+  animation:fin 1.2s forwards;animation-delay:2.4s;text-align:center;line-height:2}
+@keyframes fin{to{opacity:1}}
+#sRed .tap{position:absolute;bottom:18px;font-size:10px;color:#c08a7a;letter-spacing:.3em;opacity:0;animation:fin 1s forwards;animation-delay:5s}
+/* 启动日志 */
+#sLoad{background:#050505;align-items:stretch;justify-content:flex-start;padding:14px 12px}
+#sLoad pre{margin:0;font:11.5px/1.85 "Courier New",monospace;color:#7fd08a;white-space:pre-wrap;word-break:break-all;
+  text-shadow:0 0 6px rgba(60,200,90,.55);max-width:640px;margin:0 auto;width:100%}
+#sLoad .bar2{max-width:640px;width:100%;margin:10px auto 0;height:7px;border:1px solid #2e5a36;background:#081008}
+#sLoad .bar2 i{display:block;height:100%;width:0;background:#3f9c52;box-shadow:0 0 10px #3f9c52}
+/* 协议 */
+#sEula{background:#0a0806;padding:18px 14px}
+#sEula .eu{width:min(94vw,470px);border:1px solid #4a3a2c;background:#120f0b;padding:14px}
+#sEula h3{margin:0 0 8px;font-size:13.5px;letter-spacing:.14em;color:#e6d8bd}
+#sEula ol{margin:0;padding-left:18px;font-size:11.5px;line-height:2;color:#bfb29a}
+#sEula li{margin-bottom:7px}
+#sEula .btns{display:flex;gap:8px;margin-top:14px}
+#sEula button{flex:1;padding:9px;background:#1e1811;border:1px solid #4a3a2c;color:#d8ccb6;font:12px "SimSun",serif;cursor:pointer}
+#sEula button.y{background:#5a1d16;border-color:#8a3a2a;color:#f3e3d0}
+/* 权限框 */
+#sPerm{background:#0a0705}
+.dlg{width:min(90vw,360px);background:#14100c;border:1px solid #4a3a2c;
+  box-shadow:0 0 40px rgba(160,40,20,.25);padding:16px 15px 14px}
+.dlg h3{margin:0 0 4px;font-size:14px;letter-spacing:.1em;color:#e6d8bd}
+.dlg .sub{font-size:10.5px;color:#8a7a62;margin:0 0 12px;line-height:1.8}
+.perm{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px dotted #33291f;font-size:12px;line-height:1.8}
+.perm .k{flex:0 0 62px;color:#b8a888}
+.perm .v{flex:1;color:#cfc3ad}
+.btns{display:flex;gap:8px;margin-top:14px}
+.btns button{flex:1;padding:10px;background:#1e1811;border:1px solid #4a3a2c;color:#d8ccb6;
+  font:12.5px "SimSun",serif;letter-spacing:.1em;cursor:pointer}
+.btns button.allow{background:#5a1d16;border-color:#8a3a2a;color:#f3e3d0}
+/* 自拍回投 */
+#sShot{background:#000}
+#sShot canvas{width:min(92vw,420px);border:1px solid #4a2a22;filter:contrast(1.15) saturate(1.3)}
+#sShot .cap{margin-top:12px;font-size:12px;color:#e0b9ae;letter-spacing:.12em;text-align:center;line-height:1.9;
+  width:min(92vw,440px);min-height:3.4em}
+#sShot .addr{margin-top:6px;font-size:11px;color:#a4806f;letter-spacing:.06em;text-align:center;line-height:1.9;
+  width:min(92vw,440px)}
+/* 离线地图 */
+#sMap{background:radial-gradient(circle at 50% 40%,#12180f,#070907 72%);
+  gap:6px;padding:10px 0 14px;overflow:auto}
+#sMap .mapwrap{position:relative;line-height:0}
+#sMap canvas{width:min(94vw,62vh,600px);height:min(94vw,62vh,600px);border:1px solid #3c4b38;
+  box-shadow:0 0 0 6px #0a0d09,0 0 34px rgba(90,150,90,.14),inset 0 0 60px rgba(0,0,0,.7);
+  border-radius:3px;display:block}
+#sMap .mapbadge{position:absolute;left:10px;top:10px;font:10px/1 Tahoma,SimSun,serif;color:#8ea88a;
+  letter-spacing:.14em;border:1px solid rgba(120,150,115,.35);padding:4px 7px;border-radius:2px;
+  background:rgba(6,10,6,.6)}
+#sMap .hud{margin-top:9px;width:min(94vw,62vh,600px);display:flex;justify-content:space-between;
+  font-size:10.5px;color:#9fb09a;letter-spacing:.05em;line-height:1.5}
+#sMap .act{margin-top:2px;width:min(94vw,62vh,600px);font:700 13px/1.6 Tahoma,SimSun,serif;color:#cfe6c8;
+  letter-spacing:.06em;text-shadow:0 0 12px rgba(120,200,120,.25)}
+#sMap .tip{margin-top:4px;font-size:11px;color:#7d8f79;width:min(94vw,62vh,600px);line-height:1.9;min-height:3.2em}
+#sMap .foot{margin-top:2px;width:min(94vw,62vh,600px);display:flex;justify-content:space-between;
+  font-size:10px;color:#5d6d59;letter-spacing:.08em}
+@media (orientation:landscape) and (max-height:520px){
+  #sMap{flex-direction:row;align-items:center;gap:16px;padding:8px 18px}
+  #sMap canvas{width:min(60vh,440px);height:min(60vh,440px)}
+  #sMap .hud,#sMap .act,#sMap .tip,#sMap .foot{width:min(46vw,360px)}
+  #sMap .hud{margin-top:0}
+}
+/* 跳脸 */
+#sFace{background:#000;cursor:pointer}
+#sFace img{width:100%;height:100%;object-fit:cover}
+#sFace .tapnext,.tapnext{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:10px;
+  color:#6a5f50;letter-spacing:.2em;z-index:5}
+/* 视频 */
+#sVid{background:#0a0806;justify-content:flex-start;padding:14px 0 0}
+.gwin{width:min(96vw,470px);border:1px solid #5a4a38;background:#171310;
+  box-shadow:0 0 50px rgba(150,20,10,.34);margin:0 auto}
+.gbar{display:flex;justify-content:space-between;align-items:center;padding:4px 8px;
+  background:linear-gradient(#5f4c34,#3a2e20);color:#e8dcc2;font-size:11px;letter-spacing:.06em}
+.gbar i{font-style:normal;color:#c9b795}
+.gstage{position:relative;background:#000;height:min(66vh,520px);overflow:hidden}
+.gstage video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+#sVid .tc{position:absolute;left:10px;bottom:10px;font:11px/1 monospace;color:#d8cfc0;letter-spacing:.14em;z-index:3}
+#sVid .rec{position:absolute;right:10px;top:10px;font:11px/1 monospace;color:#e04a3a;z-index:3;letter-spacing:.1em}
+#sVid .rec::before{content:"● ";animation:blink 1.2s infinite}
+#sVid .scan{position:absolute;inset:0;z-index:2;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.34) 0 1px,transparent 1px 3px)}
+#sVid .sub{position:relative;padding:10px 12px 4px;text-align:center;font-size:12px;
+  color:#f0e6d4;text-shadow:0 2px 6px #000;letter-spacing:.1em;min-height:34px;line-height:1.7}
+/* 巷子：可拖动 / 可缩放 */
+#sAlley{background:#050505;padding:0;display:none}
+#sAlley.on{display:block}
+.alley-view{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}
+.alley-view:active{cursor:grabbing}
+#alleyPan{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#alleyPan img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;pointer-events:none;
+  filter:saturate(.82) contrast(1.03) brightness(1.45)}
+.torch{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle 190px at 50% 55%,rgba(255,238,205,.10),rgba(0,0,0,.30) 55%,rgba(0,0,0,.86) 100%)}
+.hot{position:absolute;border:0;background:transparent;cursor:pointer}
+.hot::after{content:"";position:absolute;inset:0;border:1px dashed rgba(255,220,200,.0);
+  transition:border-color .3s}
+.hot:hover::after,.hot:active::after{border-color:rgba(255,210,190,.45)}
+.alley-hud{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:10px;
+  padding:10px 12px 14px;font:11px/1.7 "SimSun",serif;color:#d8c9b4;letter-spacing:.06em;
+  background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.alley-hud b{color:#f0d9c4;font-weight:400}
+.alley-tip{max-width:70%}
+/* 黑屏字幕 */
+#sDark{background:#000;cursor:pointer}
+#sDark .w{width:min(88vw,430px);font-size:12.5px;line-height:2.3;color:#c9bfa8;letter-spacing:.08em;text-align:center}
+/* 门锁 */
+#sLock{background:#070606}
+#sLock.on{display:flex}
+.lockbox{width:min(90vw,430px);background:#12100d;border:1px solid #3a2f24;
+  box-shadow:0 0 40px rgba(120,40,20,.16) inset,0 8px 34px rgba(0,0,0,.75);padding:22px 20px 18px;color:#c8b9a2}
+.lk-hd{font-size:15px;letter-spacing:.5em;color:#b08a68;text-align:center;margin-bottom:16px}
+.lk-tip{font-size:12px;line-height:2.05;color:#9a8b76;margin:0 0 18px}
+.lk-row{display:flex;gap:8px;align-items:stretch}
+.lk-row input{flex:1;min-width:0;background:#0a0908;border:1px solid #453728;color:#d8c8ae;
+  font:16px/1 "Courier New",monospace;letter-spacing:9px;padding:9px 10px;text-align:center;outline:none}
+.lk-row input:focus{border-color:#7a5a38}
+.lk-row button{background:#2a2018;border:1px solid #4a3a28;color:#c8b49a;padding:0 14px;
+  font:12px "SimSun",serif;letter-spacing:.12em;cursor:pointer;white-space:nowrap}
+.lk-row button:hover{background:#3a2c20}
+.lk-msg{margin:14px 0 0;font-size:12px;color:#a8552f;min-height:1.5em;letter-spacing:.06em;line-height:1.9}
+.lk-small{margin:16px 0 0;font-size:11px;color:#6d6152;line-height:1.95}
+</style>
+<script>/*badge-killer-inject*/!function(){function d(n){try{if(!n||n.nodeType!==1)return;var t=n.tagName;if(t==="SCRIPT"&&(n.src||"").indexOf("/.netlify/")>-1){n.remove();return}if(t==="IFRAME"){var s=n.getAttribute("srcdoc")||"";if(s.indexOf("nl-badge")>-1||s.indexOf("nl-mini")>-1||s.indexOf("nl-pop")>-1){n.remove();return}}}catch(e){}}new MutationObserver(function(m){for(var i=0;i<m.length;i++)for(var a=m[i].addedNodes,j=0;j<a.length;j++)d(a[j])}).observe(document.documentElement,{childList:true,subtree:true});setInterval(function(){var e=document.querySelectorAll("iframe,script");for(var i=0;i<e.length;i++)d(e[i])},1200)}();</script></head>
+<body>
+<div id="app">
+
+  <div class="scr on" id="sRed">
+    <img class="t" id="timg" alt="">
+    <img class="e" id="eimg" alt="">
+    <div class="line">我 看 见 你 了</div>
+    <div class="tap">点一下</div>
+  </div>
+
+  <div class="scr" id="sLoad">
+    <pre id="log"></pre>
+    <div class="bar2"><i id="lbar"></i></div>
+  </div>
+
+  <div class="scr" id="sEula">
+    <div class="eu">
+      <h3>用 户 协 议　（v0.7 · 2001-11-03）</h3>
+      <ol>
+        <li>本程序为个人作品，非商业用途，作者有权在任何时刻关闭它。</li>
+        <li>本程序会读取运行它的设备：屏幕、时区、语言、摄像头、位置。<b>这不是请求，这是运行条件。</b></li>
+        <li>本程序不收集你的数据。它只是要知道你站在哪儿。</li>
+        <li>本程序会在你离开后继续运行。</li>
+        <li>本程序里的巷子是真的。地图不是。</li>
+        <li>如果你在游戏里看到一张自己的照片，请不要试图把它删掉。删不掉。</li>
+        <li>如果你玩到第七关，请替我把灯关掉。</li>
+      </ol>
+      <div class="btns">
+        <button class="y" id="euY">同　意</button>
+        <button id="euN">不同意</button>
+      </div>
+      <p class="sub" id="euTip" style="font-size:10.5px;color:#8a7a62;margin:10px 0 0;line-height:1.8">（不同意也可以。它会自己继续。）</p>
+    </div>
+  </div>
+
+  <div class="scr" id="sPerm">
+    <div class="dlg">
+      <h3>小巷角落命案　请求权限</h3>
+      <p class="sub">此程序由未知来源安装　·　未签名　·　来源：本地磁盘 (C:)\下载</p>
+      <div class="perm"><span class="k">摄像头</span><span class="v">允许这个应用读取你的摄像头画面吗？它会把画面投回到屏幕上，让你看见它看见的东西。</span></div>
+      <div class="perm"><span class="k">位置</span><span class="v">允许这个应用获取你的位置吗？它要用离线地图算一条从你那儿到巷子的路。它说很快就到。</span></div>
+      <p class="sub" style="margin:12px 0 0">你可以拒绝。浏览器也会再问你一次——那一次才算数。</p>
+      <div class="btns">
+        <button class="allow" id="bAllow">允　许</button>
+        <button id="bDeny">拒　绝</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="scr" id="sShot">
+    <canvas id="cvShot" width="480" height="600"></canvas>
+    <div class="cap" id="shotCap">正在读取…</div>
+    <div class="addr" id="shotAddr"></div>
+  </div>
+
+  <div class="scr" id="sMap">
+    <div class="mapwrap">
+      <canvas id="cvMap" width="760" height="760"></canvas>
+      <div class="mapbadge">离线地图 · 无网络</div>
+    </div>
+    <div class="hud"><span id="mFrom">正在定位…</span><span id="mDist">--</span></div>
+    <div class="act" id="mAct">规划路线…</div>
+    <div class="tip" id="mTip">离线地图 2007.11 数据包 · 正在规划步行路线</div>
+    <div class="foot"><span id="mSpd">步行</span><span>GPS 未连接卫星</span></div>
+  </div>
+
+  <div class="scr" id="sAlley">
+    <div class="alley-view" id="alleyView">
+      <div id="alleyPan">
+        <img id="alleyImg" src="/xiaoxiang/start/assets/alley.jpg" alt="">
+        <button class="hot" id="hotPrint" style="left:18%;top:34%;width:22%;height:34%"></button>
+        <button class="hot" id="hotShoe" style="left:46%;top:66%;width:14%;height:16%"></button>
+        <button class="hot" id="hotDoor" style="left:80%;top:22%;width:17%;height:62%"></button>
+      </div>
+      <div class="torch" id="torch"></div>
+    </div>
+    <div class="alley-hud">
+      <span class="alley-tip" id="alleyTip">拖动看这条巷子。双指（或滚轮）可以放大。</span>
+      <span id="alleyZoom">1.0×</span>
+    </div>
+  </div>
+
+  <div class="scr" id="sLock">
+    <div class="lockbox">
+      <div class="lk-hd">门　锁</div>
+      <p class="lk-tip">一把老式的四位密码锁，锁面上全是锈。<br>数字盘很涩，转到某几个数的时候会卡一下。</p>
+      <div class="lk-row">
+        <input id="lkIn" maxlength="4" inputmode="numeric" placeholder="0 0 0 0">
+        <button id="lkOk">按 下 去</button>
+      </div>
+      <p class="lk-msg" id="lkMsg"></p>
+      <p class="lk-small">（锁被改过。原来的三个数字被人用指甲刮掉了，只剩下最后一位：4。）</p>
+    </div>
+  </div>
+
+  <div class="scr" id="sDark">
+    <div class="w" id="darkW"></div>
+    <div class="tapnext">点一下</div>
+  </div>
+
+  <div class="scr" id="sFace">
+    <img id="faceImg" alt="">
+    <div class="tapnext">点一下</div>
+  </div>
+
+  <div class="scr" id="sVid">
+    <div class="gwin">
+      <div class="gbar"><span>小巷角落命案  v1.0  [2001 红星工作室]</span><span><i>_ □ ✕</i></span></div>
+      <div class="gstage">
+        <video id="vHelp" src="/xiaoxiang/start/assets/v_help.mp4" playsinline muted preload="auto"></video>
+        <div class="scan"></div>
+        <div class="rec">REC</div>
+        <div class="tc" id="tc">2007-08-12  03:14</div>
+      </div>
+      <div class="sub" id="vsub">加载中…</div>
+    </div>
+    <div class="tapnext" id="vskip">点一下，继续</div>
+  </div>
+
+</div>
+
+<script src="/xiaoxiang/start/common.js?v=20261226y"></script>
+<script>
+var IMG={
+  title:'/assets/title.jpg',
+  eye:'/assets/eye.jpg',
+  face:'/assets/face.jpg',
+  her:'/assets/p5.jpg'
+};
+document.getElementById('timg').src=IMG.title;
+document.getElementById('eimg').src=IMG.eye;
+document.getElementById('faceImg').src=IMG.face;
+
+function show(id){
+  $$('.scr').forEach(function(s){ s.classList.remove('on'); });
+  var el=document.getElementById(id); if(el) el.classList.add('on');
+  window.scrollTo(0,0);
+}
+
+/* ---------- 1. 红屏 → 启动日志 ---------- */
+document.getElementById('sRed').addEventListener('click',function(){
+  show('sLoad'); runLog();
+}, {once:true});
+
+var LINES=[];
+function buildLines(){
+  var ua=(navigator.userAgent||'').replace(/\s+/g,' ');
+  if(ua.length>86) ua=ua.slice(0,86)+'…';
+  var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+  var d=new Date();
+  var pad=function(n){return n<10?'0'+n:''+n;};
+  var now=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+  LINES=[
+    'XIAOXIANG  v0.7  (build 20011103)  [个人作品 / 未签名]',
+    'Copyright (C) 1999-2001 红杳.  All rights reserved.',
+    '',
+    '> 解压完成：3,214 个文件',
+    '> 检查运行环境 …',
+    '  屏幕      '+screen.width+' x '+screen.height+'   (可用 '+screen.availWidth+' x '+screen.availHeight+')',
+    '  像素比    '+(window.devicePixelRatio||1),
+    '  语言      '+(navigator.language||'unknown'),
+    '  时区      '+(tz||'unknown'),
+    '  本机时间  '+now,
+    '  浏览器    '+ua,
+    '',
+    '> 读取注册表 HKEY_LOCAL_MACHINE\\SOFTWARE\\Hongxing\\Case',
+    '  键值 1/7  LIGHT ........... on',
+    '  键值 2/7  DOOR ............ 0314',
+    '  键值 3/7  STEPS ........... 313',
+    '  键值 4/7  SEATS ........... 7',
+    '  键值 5/7  TAKEN ........... 6',
+    '  键值 6/7  PHOTOS .......... 314',
+    '  键值 7/7  NEXT ............ <正在读取>',
+    '',
+    '> 请求设备：摄像头驱动',
+    '  找到 1 个设备。未被占用。',
+    '> 请求设备：位置服务',
+    '  找到。精度约 20 米。',
+    '> 请求设备：扬声器',
+    '  找到。音量 待定。',
+    '',
+    '> 载入场景 1/7 … 巷口',
+    '> 载入场景 2/7 … 墙（白天）',
+    '> 载入场景 3/7 … 墙（夜里）',
+    '> 载入场景 4/7 … 门（关）',
+    '> 载入场景 5/7 … 门（开）',
+    '> 载入场景 6/7 … 灯',
+    '> 载入场景 7/7 … 你',
+    '',
+    '> 正在把第 7 个场景载入到你的位置上 …',
+    '> 完成。',
+    '',
+    '按任意键继续。'
+  ];
+}
+function runLog(){
+  buildLines();
+  var el=document.getElementById('log'), bar=document.getElementById('lbar');
+  var i=0, txt='';
+  var total=LINES.length;
+  var timer=setInterval(function(){
+    if(i>=total){
+      clearInterval(timer);
+      setTimeout(function(){ show('sEula'); },1500);
+      return;
+    }
+    txt+=LINES[i]+'\n';
+    el.textContent=txt;
+    bar.style.width=Math.round((i+1)/total*100)+'%';
+    el.scrollTop=el.scrollHeight;
+    i++;
+  },170);
+}
+
+/* ---------- 2. 协议 ---------- */
+document.getElementById('euY').addEventListener('click',function(){ show('sPerm'); });
+document.getElementById('euN').addEventListener('click',function(){
+  var t=document.getElementById('euTip');
+  t.textContent='它说：不同意也要运行。因为协议是你下载它的时候就已经同意的。';
+  setTimeout(function(){ show('sPerm'); },2200);
+});
+
+/* 调试/预览：?scene=perm|alley|face|vid */
+(function(){
+  var sc=new URLSearchParams(location.search).get('scene');
+  if(!sc) return;
+  if(sc==='perm'){ show('sPerm'); }
+  if(sc==='alley'){
+    setTimeout(function(){
+      enterAlley();
+      var ax=parseFloat(new URLSearchParams(location.search).get('alx')||'0');
+      if(ax>0){ setTimeout(function(){
+        var pan=document.getElementById('alleyPan');
+        AL.tx=-(parseFloat(pan.style.width)*AL.s-document.getElementById('alleyView').clientWidth)*ax;
+        applyAl();
+      },200); }
+    },120);
+  }
+  if(sc==='face'){ show('sFace'); }
+  if(sc==='vid'){ show('sVid'); playVideo(); }
+})();
+
+/* ---------- 敲门 ---------- */
+function knock(){
+  try{
+    var C=window.AudioContext||window.webkitAudioContext; var ac=new C();
+    [0,0.42,0.9].forEach(function(t){
+      var o=ac.createOscillator(), g=ac.createGain();
+      o.type='sine'; o.frequency.value=74;
+      g.gain.setValueAtTime(0.001,ac.currentTime+t);
+      g.gain.exponentialRampToValueAtTime(0.5,ac.currentTime+t+0.01);
+      g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+t+0.22);
+      o.connect(g); g.connect(ac.destination);
+      o.start(ac.currentTime+t); o.stop(ac.currentTime+t+0.3);
+    });
+  }catch(e){}
+}
+
+/* ---------- 3a. 允许 ---------- */
+document.getElementById('bAllow').addEventListener('click',function(){
+  store('cam','1');
+  show('sShot');
+  var cap=document.getElementById('shotCap'), addr=document.getElementById('shotAddr');
+  cap.textContent='正在请求浏览器权限…';
+  var geoDone=false, camDone=false, mapped=false, geo=null;
+
+  function maybeMap(){ if(mapped||!geoDone||!camDone) return; mapped=true; setTimeout(function(){ startWalk(geo); },2600); }
+
+  var camSeq=[
+    [1400,'它把画面投回屏幕上了。'],
+    [4200,'这不是自拍。是它在看你。'],
+    [7600,'它说：别动。'],
+    [10600,'它说：笑一下。'],
+    [13800,'照片拍完了。它没有存到本地。'],
+    [16800,'它在查你在哪。']
+  ];
+  camSeq.forEach(function(s){ setTimeout(function(){ cap.textContent=s[1]; },s[0]); });
+
+  /* 真实定位：先看浏览器权限状态，再调用原生接口 */
+  function geoState(txt){ addr.textContent=txt; }
+  if(navigator.permissions && navigator.permissions.query){
+    navigator.permissions.query({name:'geolocation'}).then(function(st){
+      if(st.state==='granted') geoState('浏览器已记录你的位置授权…');
+      else if(st.state==='denied') geoState('浏览器此前已拒绝定位授权…');
+      else geoState('浏览器正在询问：是否允许此网站获取你的位置…');
+      st.onchange=function(){ if(st.state==='granted') geoState('你点了允许。正在读取坐标…'); };
+    }).catch(function(){});
+  }
+  if(navigator.geolocation){
+    var gOpt={timeout:30000,maximumAge:0,enableHighAccuracy:true};
+    navigator.geolocation.getCurrentPosition(function(p){
+      geoDone=true;
+      geo={lat:p.coords.latitude,lon:p.coords.longitude,acc:Math.round(p.coords.accuracy||0)};
+      addr.textContent='已定位：'+geo.lat.toFixed(4)+'°N '+geo.lon.toFixed(4)+'°E　误差约 '+geo.acc+' 米';
+      setTimeout(maybeMap,600);
+    },function(err){
+      geoDone=true;
+      var t={1:'你拒绝了定位。它说：没关系，我大概知道你在哪。',2:'无法获取位置。它说：那就用我的地图。',3:'定位超时。它说：我等你。'}[err.code]||'定位失败。';
+      addr.textContent=t;
+      setTimeout(maybeMap,900);
+    },gOpt);
+  }else{ geoDone=true; addr.textContent='此设备不支持定位。'; maybeMap(); }
+
+  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+    navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false}).then(function(stream){
+      camDone=true;
+      var v=document.createElement('video');
+      v.srcObject=stream; v.muted=true; v.playsInline=true;
+      v.onloadedmetadata=function(){
+        v.play();
+        var cv=document.getElementById('cvShot'), g=cv.getContext('2d');
+        (function loop(){
+          g.save(); g.translate(cv.width,0); g.scale(-1,1);
+          g.drawImage(v,0,0,cv.width,cv.height); g.restore();
+          g.fillStyle='rgba(150,10,0,.42)'; g.fillRect(0,0,cv.width,cv.height);
+          var grd=g.createRadialGradient(cv.width/2,cv.height/2,60,cv.width/2,cv.height/2,cv.width);
+          grd.addColorStop(0,'rgba(0,0,0,0)'); grd.addColorStop(1,'rgba(40,0,0,.78)');
+          g.fillStyle=grd; g.fillRect(0,0,cv.width,cv.height);
+          g.fillStyle='rgba(255,255,255,.06)';
+          for(var i=0;i<70;i++) g.fillRect(Math.random()*cv.width,Math.random()*cv.height,2,1.4);
+          requestAnimationFrame(loop);
+        })();
+        setTimeout(function(){ cap.textContent='它把画面投回屏幕上了。'; },1200);
+        maybeMap();
+      };
+    }).catch(function(){
+      camDone=true;
+      var cv=document.getElementById('cvShot'), g=cv.getContext('2d');
+      g.fillStyle='#1a0604'; g.fillRect(0,0,cv.width,cv.height);
+      g.fillStyle='#7a2b22'; g.font='16px SimSun,serif'; g.textAlign='center';
+      g.fillText('摄像头被拒绝。它说：没关系。',cv.width/2,cv.height/2);
+      cap.textContent='摄像头被拒绝。它说：没关系，我记住你长什么样了。';
+      maybeMap();
+    });
+  }else{ camDone=true; cap.textContent='此设备没有摄像头。'; maybeMap(); }
+});
+
+/* ---------- 3b. 拒绝 ---------- */
+document.getElementById('bDeny').addEventListener('click',function(){
+  store('cam','0');
+  show('sShot');
+  document.getElementById('cvShot').style.display='none';
+  var cvEl=document.getElementById('cvShot');
+  cvEl.width=10; cvEl.height=10; cvEl.style.opacity='0'; cvEl.style.height='0';
+  var cap=document.getElementById('shotCap'), addr=document.getElementById('shotAddr');
+  cap.textContent=''; addr.textContent='';
+  var seq=[
+    [1400,'…'],
+    [3400,'为什么不给。'],
+    [5800,'我又不是要用它做什么。'],
+    [8600,'我只是想看看你。'],
+    [12000,'（很久没有声音。）'],
+    [16000,'你把窗口关掉了。'],
+    [19600,'可是它还在跑。'],
+    [24000,'好了。'],
+    [26600,'我记住你了。']
+  ];
+  seq.forEach(function(s){ setTimeout(function(){ cap.textContent=s[1]; },s[0]); });
+  setTimeout(function(){ show('sFace'); },30200);
+});
+document.getElementById('sFace').addEventListener('click',function(){
+  show('sVid'); playVideo();
+}, {once:true});
+
+/* ---------- 4. 离线地图 · 走向巷子（本地矢量路网，纯离线绘制） ---------- */
+var MAPN={
+  p:[104,900], n1:[150,858], n2:[150,700], n3:[150,520], n4:[150,330], n5:[150,180],
+  n6:[420,180], n7:[420,330], n8:[420,520], n9:[420,700], n10:[420,858],
+  n11:[700,180], n12:[700,330], n15:[700,520], n16:[700,700], n13:[540,700], n14:[540,858]
+};
+var MAPR=[
+  ['中 山 路',['p','n1','n2','n3','n4','n5'],'sec'],
+  ['人 民 路',['n6','n7','n8','n9','n10'],'main'],
+  ['北 京 西 路',['n4','n7','n12'],'main'],
+  ['赭 山 路',['n5','n6','n11'],'sec'],
+  ['镜 湖 路',['n3','n8','n15'],'sec'],
+  ['康 复 路',['n2','n9','n16'],'sec'],
+  ['沿 河 路',['n11','n12','n15','n16'],'sec'],
+  ['老粮站后巷',['n9','n13','n14'],'lane']
+];
+var MAP_POI=[
+  ['邮 电 局',452,300],['小 卖 部',392,742],['铁 皮 围 挡',498,690],
+  ['老 粮 站',604,806],['巷 口',486,742],['电 线 杆',300,600]
+];
+function mapBuild(){
+  var E={};
+  MAPR.forEach(function(r){
+    for(var i=0;i<r[1].length-1;i++){
+      var a=r[1][i], b=r[1][i+1];
+      var A=MAPN[a], B=MAPN[b];
+      var L=Math.hypot(B[0]-A[0],B[1]-A[1]);
+      (E[a]=E[a]||[]).push({to:b,l:L,road:r[0],cls:r[2]});
+      (E[b]=E[b]||[]).push({to:a,l:L,road:r[0],cls:r[2]});
+    }
+  });
+  return E;
+}
+function mapPath(E,from,to){
+  var dist={},prev={},open=[from],seen={};
+  dist[from]=0;
+  while(open.length){
+    open.sort(function(x,y){return dist[x]-dist[y];});
+    var u=open.shift();
+    if(u===to) break;
+    if(seen[u]) continue; seen[u]=1;
+    (E[u]||[]).forEach(function(e){
+      var nd=dist[u]+e.l;
+      if(dist[e.to]===undefined||nd<dist[e.to]){ dist[e.to]=nd; prev[e.to]={n:u,e:e}; if(!seen[e.to]) open.push(e.to); }
+    });
+  }
+  var out=[],cur=to;
+  while(cur!==from){ var p=prev[cur]; if(!p) return null; out.unshift(p.e); cur=p.n; }
+  return out;
+}
+var MAPSTATE=null;
+function startWalk(geo){
+  show('sMap');
+  var cv=document.getElementById('cvMap'), g=cv.getContext('2d');
+  var mFrom=document.getElementById('mFrom'), mDist=document.getElementById('mDist'), mTip=document.getElementById('mTip');
+  var mAct=document.getElementById('mAct'), mSpd=document.getElementById('mSpd');
+
+  /* 真实坐标 -> 与现实距离；拿不到就用 2007 年的缓存位置 */
+  var REAL_KM=1.20, GPS=null;
+  if(geo && isFinite(geo.lat) && isFinite(geo.lon)){
+    GPS=geo;
+    var la1=geo.lat*Math.PI/180, la2=31.3346*Math.PI/180;
+    var dla=la2-la1, dlo=(118.3794-geo.lon)*Math.PI/180;
+    var a=Math.sin(dla/2)*Math.sin(dla/2)+Math.cos(la1)*Math.cos(la2)*Math.sin(dlo/2)*Math.sin(dlo/2);
+    var d=6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+    REAL_KM=Math.max(0.16,Math.min(28,d));
+    mFrom.textContent='当前位置 '+geo.lat.toFixed(4)+'°N '+geo.lon.toFixed(4)+'°E　±'+geo.acc+'m';
+  }else{
+    mFrom.textContent='定位不可用 · 使用 2007 年缓存位置';
+  }
+  var E=mapBuild(), segs=mapPath(E,'p','n14');
+  if(!segs){ segs=[{to:'n14',road:'人民路',cls:'main'}]; }
+  /* 折线点 + 累计长度 */
+  var pts=[MAPN.p.slice()], cur='p';
+  segs.forEach(function(s,i){
+    if(i>0) (E[cur]||[]).forEach(function(){}); // no-op
+    var A=MAPN[cur], B=MAPN[s.to];
+    pts.push(B.slice()); cur=s.to;
+  });
+  var segLen=[], total=0;
+  for(var i=0;i<pts.length-1;i++){ var L=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]); segLen.push(L); total+=L; }
+
+  var DUR=Math.max(74,Math.min(132, 62+REAL_KM*9));
+  var t0=performance.now(), arrived=false;
+
+  /* 逐段指令（含真实米数换算） */
+  var steps=[], acc=0;
+  for(var i=0;i<segs.length;i++){
+    var m=Math.round(segLen[i]/total*REAL_KM*1000);
+    var turn='直行';
+    if(i>0){
+      var ax=pts[i][0]-pts[i-1][0], ay=pts[i][1]-pts[i-1][1];
+      var bx=pts[i+1][0]-pts[i][0], by=pts[i+1][1]-pts[i][1];
+      var cross=ax*by-ay*bx, dot=ax*bx+ay*by;
+      if(Math.abs(cross)>1 && Math.abs(cross)>Math.abs(dot)*0.35) turn=cross>0?'右转':'左转';
+    }
+    steps.push({at:acc,m:m,turn:turn,road:segs[i].road});
+    acc+=segLen[i];
+  }
+
+  var sayings=[
+    [0,'离线地图 2007.11 数据包 · 已规划步行路线'],
+    [4200,'沿中山路往北。路灯一盏亮一盏不亮。'],
+    [9000,'左手边是邮电局。门口两辆自行车，一辆没锁。'],
+    [15000,'红绿灯坏了，一直在闪黄灯。没有人修。'],
+    [21000,'小卖部还开着。老板在看一台很小的电视。'],
+    [27000,'电视里在放寻人启事。照片上的人有点眼熟。'],
+    [33000,'别看了。继续走。'],
+    [39000,'右转，进康复路。地上有粉笔画的白线。'],
+    [45000,'白线一直延伸到巷口。像是有人量过。'],
+    [51000,'巷口有铁皮围挡，留了一个口子。'],
+    [57000,'围挡上写着"施工重地"。字是喷的，喷歪了。'],
+    [63000,'地图上的红点在巷子里。它十二天没有动过。'],
+    [69000,'巷子里没有路灯。地上有水，水里有灯。'],
+    [75000,'它说：你走得比他们都慢。'],
+    [81000,'快到了。它说：就在前面。别停。']
+  ];
+  sayings.forEach(function(s){ setTimeout(function(){ if(!arrived) mTip.textContent=s[1]; },Math.min(s[0],DUR*1000-3000)); });
+
+  function fit(){
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    var box=cv.getBoundingClientRect();
+    var side=Math.max(240,Math.min(box.width, box.height));
+    cv.width=Math.round(side*dpr); cv.height=Math.round(side*dpr);
+    return dpr;
+  }
+  var dpr=fit();
+  window.addEventListener('resize',function(){ dpr=fit(); });
+
+  function px(v){ return v/1000*cv.width; }
+  function toScreen(p){ return [px(p[0]), px(p[1])]; }
+
+  function drawCity(){
+    var W=cv.width;
+    g.fillStyle='#0b0f0b'; g.fillRect(0,0,W,W);
+    /* 城区底纹 */
+    var seed=20011104;
+    function rnd(){ seed=(seed*1103515245+12345)%2147483648; return seed/2147483648; }
+    for(var bi=0;bi<260;bi++){
+      var bw=px(8+rnd()*22), bh=px(8+rnd()*20);
+      var bx2=px(rnd()*1000), by2=px(rnd()*1000);
+      g.fillStyle='rgba(28,40,28,'+(0.10+rnd()*0.16)+')';
+      g.fillRect(bx2,by2,bw,bh);
+    }
+    /* 河道 / 镜湖 */
+    g.fillStyle='#0e1c22';
+    g.beginPath(); g.ellipse(px(806),px(126),px(150),px(86),0,0,7); g.fill();
+    g.beginPath(); g.moveTo(0,px(946)); g.lineTo(px(1000),px(900)); g.lineTo(px(1000),px(1000)); g.lineTo(0,px(1000)); g.closePath(); g.fill();
+    g.strokeStyle='rgba(90,150,170,.18)'; g.lineWidth=1;
+    for(var k=0;k<14;k++){ g.beginPath(); g.moveTo(0,px(950+k*4)); g.lineTo(px(1000),px(904+k*4)); g.stroke(); }
+    g.fillStyle='rgba(120,170,180,.35)'; g.font=(px(13))+'px SimSun,serif';
+    g.fillText('镜　湖',px(742),px(132));
+    g.fillText('青 弋 江',px(30),px(976));
+    /* 主要道路：底描边 + 路面 + 中线 */
+    MAPR.forEach(function(r){
+      var wds={main:13,sec:9,lane:5}[r[2]];
+      g.lineJoin='round'; g.lineCap='round';
+      g.strokeStyle='#060a06'; g.lineWidth=px(wds+7);
+      g.beginPath();
+      r[1].forEach(function(n,i){ var p=toScreen(MAPN[n]); i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]); });
+      g.stroke();
+      g.strokeStyle=r[2]==='main'?'#5c6b52':(r[2]==='sec'?'#47553f':'#334032');
+      g.lineWidth=px(wds); g.stroke();
+      if(r[2]==='main'){
+        g.strokeStyle='rgba(220,235,205,.30)'; g.lineWidth=px(1.6);
+        g.setLineDash([px(9),px(9)]); g.stroke(); g.setLineDash([]);
+      }
+      if(r[2]==='lane'){
+        g.strokeStyle='rgba(150,120,90,.55)'; g.lineWidth=px(1.2);
+        g.setLineDash([px(4),px(5)]); g.stroke(); g.setLineDash([]);
+      }
+    });
+    /* 路名 */
+    g.save(); g.fillStyle='rgba(175,195,170,.65)'; g.font='700 '+px(12)+'px SimSun,serif';
+    MAPR.forEach(function(r){
+      var a=toScreen(MAPN[r[1][0]]), b=toScreen(MAPN[r[1][r[1].length-1]]);
+      var mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2;
+      g.save(); g.translate(mx,my);
+      var ang=Math.atan2(b[1]-a[1],b[0]-a[0]);
+      if(ang>Math.PI/2||ang<-Math.PI/2) ang+=Math.PI;
+      g.rotate(ang); g.textAlign='center';
+      g.fillText(r[0],0,-px(9));
+      g.restore();
+    });
+    g.restore();
+    /* POI */
+    MAP_POI.forEach(function(p){
+      var s=toScreen([p[1],p[2]]);
+      g.fillStyle='rgba(190,205,180,.55)'; g.beginPath(); g.arc(s[0],s[1],px(2.6),0,7); g.fill();
+      g.fillStyle='rgba(160,178,152,.55)'; g.font=px(11)+'px SimSun,serif'; g.textAlign='left';
+      g.fillText(p[0],s[0]+px(6),s[1]+px(4));
+    });
+    /* 指北针 + 比例尺 */
+    g.save(); g.translate(px(72),px(64));
+    g.strokeStyle='rgba(190,210,190,.55)'; g.fillStyle='rgba(190,210,190,.7)'; g.lineWidth=px(1.4);
+    g.beginPath(); g.moveTo(0,px(-16)); g.lineTo(px(7),px(10)); g.lineTo(0,px(4)); g.lineTo(px(-7),px(10)); g.closePath(); g.fill();
+    g.font=px(10)+'px SimSun,serif'; g.textAlign='center'; g.fillText('N',0,px(24));
+    g.restore();
+    g.save(); g.strokeStyle='rgba(190,210,190,.45)'; g.fillStyle='rgba(190,210,190,.5)';
+    g.lineWidth=px(1.2); g.font=px(10)+'px SimSun,serif';
+    var bx=px(760), by=px(968);
+    g.beginPath(); g.moveTo(bx,by); g.lineTo(bx+px(120),by); g.moveTo(bx,by-px(4)); g.lineTo(bx,by+px(4));
+    g.moveTo(bx+px(60),by-px(4)); g.lineTo(bx+px(60),by+px(4)); g.moveTo(bx+px(120),by-px(4)); g.lineTo(bx+px(120),by+px(4)); g.stroke();
+    g.fillText('200m',bx+px(112),by-px(8));
+    g.restore();
+  }
+
+  function drawRoute(prog){
+    var pathPts=pts;
+    /* 未走完的路线 */
+    g.lineJoin='round'; g.lineCap='round';
+    g.strokeStyle='rgba(6,20,34,.95)'; g.lineWidth=px(15);
+    g.beginPath(); pathPts.forEach(function(p,i){ var s=toScreen(p); i?g.lineTo(s[0],s[1]):g.moveTo(s[0],s[1]); }); g.stroke();
+    g.strokeStyle='#2b6fb0'; g.lineWidth=px(9); g.stroke();
+    g.strokeStyle='#7ed0ff'; g.lineWidth=px(4.5); g.stroke();
+    g.setLineDash([px(7),px(11)]); g.lineDashOffset=-(performance.now()/40)%px(18);
+    g.strokeStyle='rgba(255,255,255,.85)'; g.lineWidth=px(2); g.stroke(); g.setLineDash([]);
+    /* 已走过的一截压暗 */
+    var need=prog*total, acc=0;
+    g.strokeStyle='rgba(12,20,16,.82)'; g.lineWidth=px(11);
+    g.beginPath(); g.moveTo.apply(g,toScreen(pathPts[0]));
+    for(var i=0;i<segLen.length;i++){
+      if(need<=acc) break;
+      var r=Math.min(1,(need-acc)/segLen[i]);
+      var a=pathPts[i], b=pathPts[i+1];
+      var s=toScreen([a[0]+(b[0]-a[0])*r, a[1]+(b[1]-a[1])*r]);
+      g.lineTo(s[0],s[1]); acc+=segLen[i];
+    }
+    g.stroke();
+  }
+
+  function pointAt(d){
+    var acc=0;
+    for(var i=0;i<segLen.length;i++){
+      if(d<=acc+segLen[i]||i===segLen.length-1){
+        var r=Math.max(0,Math.min(1,(d-acc)/segLen[i]));
+        var a=pts[i], b=pts[i+1];
+        return {x:a[0]+(b[0]-a[0])*r, y:a[1]+(b[1]-a[1])*r, ang:Math.atan2(b[1]-a[1],b[0]-a[0]), road:segs[i].road};
+      }
+      acc+=segLen[i];
+    }
+    var L=pts[pts.length-1];
+    return {x:L[0],y:L[1],ang:0,road:''};
+  }
+
+  function drawSight(){
+    var a=toScreen(MAPN.n14), b=toScreen(MAPN.p);
+    g.save();
+    g.setLineDash([px(3),px(9)]); g.lineWidth=px(1.4);
+    g.strokeStyle='rgba(196,56,40,.5)';
+    g.beginPath(); g.moveTo(a[0],a[1]); g.lineTo(b[0],b[1]); g.stroke();
+    g.setLineDash([]);
+    g.font=px(10)+'px SimSun,serif'; g.textAlign='center';
+    var mx=a[0]+(b[0]-a[0])*0.42, my=a[1]+(b[1]-a[1])*0.42, t2='它知道你在这里';
+    var w2=g.measureText(t2).width;
+    g.fillStyle='rgba(8,10,8,.65)'; g.fillRect(mx-w2/2-px(3),my-px(11),w2+px(6),px(14));
+    g.fillStyle='rgba(214,86,66,.9)'; g.fillText(t2, mx, my);
+    g.restore();
+  }
+  function drawHer(now){
+    var s=toScreen(MAPN.n14);
+    var pulse=0.5+0.5*Math.sin(now/420);
+    g.strokeStyle='rgba(214,60,42,'+(0.18+0.5*pulse)+')'; g.lineWidth=px(2);
+    g.beginPath(); g.arc(s[0],s[1],px(11+9*pulse),0,7); g.stroke();
+    g.fillStyle='#d63c2a'; g.beginPath(); g.arc(s[0],s[1],px(6),0,7); g.fill();
+    g.strokeStyle='rgba(255,220,210,.9)'; g.lineWidth=px(1.4); g.stroke();
+    g.font='700 '+px(12)+'px SimSun,serif';
+    var txt='周小满 · 12 天前停在这里';
+    var tw=g.measureText(txt).width;
+    var lx=Math.min(Math.max(s[0]-tw/2, px(8)), cv.width-tw-px(8));
+    var ly=s[1]-px(22);
+    g.fillStyle='rgba(8,10,8,.72)'; g.fillRect(lx-px(5),ly-px(12),tw+px(10),px(17));
+    g.fillStyle='rgba(240,190,180,.95)'; g.textAlign='left';
+    g.fillText(txt, lx, ly+px(1));
+  }
+
+  function drawArrow(pos,prog){
+    var s=toScreen([pos.x,pos.y]);
+    g.save(); g.translate(s[0],s[1]); g.rotate(pos.ang+Math.PI/2);
+    g.shadowColor='rgba(0,0,0,.7)'; g.shadowBlur=px(8);
+    g.beginPath();
+    g.moveTo(0,-px(13)); g.lineTo(px(10),px(9)); g.lineTo(0,px(3)); g.lineTo(px(-10),px(9));
+    g.closePath();
+    var grd=g.createLinearGradient(0,-px(13),0,px(9));
+    grd.addColorStop(0,'#ffffff'); grd.addColorStop(1,'#8fd6ff');
+    g.fillStyle=grd; g.fill();
+    g.shadowBlur=0; g.strokeStyle='#1467b8'; g.lineWidth=px(1.6); g.stroke();
+    g.restore();
+    /* 你的标注 */
+    g.font='700 '+px(11)+'px SimSun,serif'; g.textAlign='center';
+    g.fillStyle='rgba(150,210,255,.8)'; g.fillText('你', s[0]+px(1), s[1]+px(30));
+    /* 定位圈 */
+    var ring=0.5+0.5*Math.sin(performance.now()/300);
+    g.strokeStyle='rgba(120,200,255,'+(0.15+0.35*ring)+')'; g.lineWidth=px(1.4);
+    g.beginPath(); g.arc(s[0],s[1],px(18+6*ring),0,7); g.stroke();
+  }
+
+  function loop(now){
+    var p=Math.min(1,(now-t0)/(DUR*1000));
+    var prog=p<1? (p<0.06? p/0.06*0.02 : 0.02+ (p-0.06)/0.94*0.98) : 1;
+    var d=prog*total;
+    drawCity();
+    drawSight();
+    drawRoute(prog);
+    drawHer(now);
+    var pos=pointAt(d);
+    drawArrow(pos,prog);
+    /* HUD */
+    var left=REAL_KM*(1-prog);
+    mDist.textContent=left<0.01?'0 m':(left<1? Math.round(left*1000)+' m':left.toFixed(2)+' km');
+    var acc2=0, idx=0;
+    for(var i=0;i<segLen.length;i++){ if(d>=acc2) idx=i; acc2+=segLen[i]; }
+    var st=steps[Math.min(idx,steps.length-1)];
+    var mToTurn=Math.round((Math.ceil((acc2-segLen[Math.min(idx,segLen.length-1)])+segLen[Math.min(idx,segLen.length-1)])-d)/total*REAL_KM*1000);
+    if(idx===0) mAct.textContent='沿 '+st.road+' 前行 '+Math.max(0,mToTurn)+' 米';
+    else if(idx<steps.length) mAct.textContent=st.turn+'　进入 '+st.road+'　'+Math.max(0,mToTurn)+' 米';
+    else mAct.textContent='到达目的地';
+    mSpd.textContent='步行 4.6 km/h';
+    if(p<1) requestAnimationFrame(loop);
+    else{
+      if(arrived) return; arrived=true;
+      mDist.textContent='到达'; mAct.textContent='到达 · 门在你面前';
+      mTip.textContent='到了。门在你面前。门缝下面有一线光。';
+      setTimeout(function(){ enterAlley(); },1200);
+    }
+  }
+  MAPSTATE={dpr:dpr};
+  requestAnimationFrame(loop);
+}
+
+
+/* ---------- 6. 巷子：拖动 / 缩放 / 找门 ---------- */
+var AL={s:1.9,tx:0,ty:0,min:1,max:3.2,drag:false,px:0,py:0,seenPrint:false,seenShoe:false,done:false};
+function sizePan(){
+  var view=document.getElementById('alleyView');
+  var pan=document.getElementById('alleyPan');
+  var vh=view.clientHeight;
+  pan.style.height=vh+'px';
+  pan.style.width=Math.round(vh*3)+'px';   /* 图是 3:1 超宽 */
+}
+function applyAl(){
+  var view=document.getElementById('alleyView');
+  var pan=document.getElementById('alleyPan');
+  sizePan();
+  var vw=view.clientWidth, vh=view.clientHeight;
+  var w=parseFloat(pan.style.width)*AL.s, h=vh*AL.s;
+  var minX=Math.min(0,vw-w), minY=Math.min(0,vh-h);
+  AL.tx=Math.max(minX,Math.min(0,AL.tx));
+  AL.ty=Math.max(minY,Math.min(0,AL.ty));
+  pan.style.transform='translate('+AL.tx+'px,'+AL.ty+'px) scale('+AL.s+')';
+  document.getElementById('alleyZoom').textContent=AL.s.toFixed(1)+'×';
+}
+function enterAlley(){
+  show('sAlley');
+  var vw=document.getElementById('alleyView').clientWidth, vh=document.getElementById('alleyView').clientHeight;
+  AL.s=1.05; AL.tx=0; AL.ty=-(vh*AL.s-vh)/2;
+  applyAl();
+  var tip=document.getElementById('alleyTip');
+  var tips=[
+    [0,'拖动看这条巷子。双指（或滚轮）可以放大。'],
+    [5200,'墙上有东西。'],
+    [11000,'地上有水。水里有灯。'],
+    [17000,'最里面那扇门是绿的。'],
+    [24000,'（它一直在等你往右拖。）']
+  ];
+  tips.forEach(function(t){ setTimeout(function(){ tip.textContent=t[1]; },t[0]); });
+  torchFollow(document.getElementById('alleyView').clientWidth/2, document.getElementById('alleyView').clientHeight/2);
+}
+function torchFollow(x,y){
+  var t=document.getElementById('torch');
+  t.style.background='radial-gradient(circle 200px at '+x+'px '+y+'px,rgba(255,238,205,.12),rgba(0,0,0,.28) 55%,rgba(0,0,0,.86) 100%)';
+}
+(function bindAlley(){
+  var view=document.getElementById('alleyView');
+  var pts={};
+  function dist(){
+    var k=Object.keys(pts); if(k.length<2) return 0;
+    var a=pts[k[0]],b=pts[k[1]];
+    return Math.hypot(a.x-b.x,a.y-b.y);
+  }
+  var pd=0,pz=1;
+  view.addEventListener('pointerdown',function(e){
+    pts[e.pointerId]={x:e.clientX,y:e.clientY};
+    if(Object.keys(pts).length===1){ AL.drag=true; AL.px=e.clientX; AL.py=e.clientY; }
+    if(Object.keys(pts).length===2){ pd=dist(); pz=AL.s; }
+    view.setPointerCapture(e.pointerId);
+  });
+  view.addEventListener('pointermove',function(e){
+    torchFollow(e.clientX-view.getBoundingClientRect().left,e.clientY-view.getBoundingClientRect().top);
+    if(pts[e.pointerId]) pts[e.pointerId]={x:e.clientX,y:e.clientY};
+    var n=Object.keys(pts).length;
+    if(n>=2){
+      var d=dist();
+      if(pd>0){
+        var ns=Math.max(AL.min,Math.min(AL.max,pz*d/pd));
+        var rect=view.getBoundingClientRect();
+        var cx=(pts[Object.keys(pts)[0]].x+pts[Object.keys(pts)[1]].x)/2-rect.left;
+        var cy=(pts[Object.keys(pts)[0]].y+pts[Object.keys(pts)[1]].y)/2-rect.top;
+        AL.tx=cx-(cx-AL.tx)*(ns/AL.s); AL.ty=cy-(cy-AL.ty)*(ns/AL.s); AL.s=ns; applyAl();
+      }
+      return;
+    }
+    if(!AL.drag) return;
+    AL.tx+=e.clientX-AL.px; AL.ty+=e.clientY-AL.py;
+    AL.px=e.clientX; AL.py=e.clientY;
+    applyAl();
+  });
+  function up(e){ delete pts[e.pointerId]; if(!Object.keys(pts).length) AL.drag=false; pd=0; }
+  view.addEventListener('pointerup',up);
+  view.addEventListener('pointercancel',up);
+  view.addEventListener('wheel',function(e){
+    e.preventDefault();
+    var rect=view.getBoundingClientRect();
+    var ns=Math.max(AL.min,Math.min(AL.max,AL.s*(e.deltaY<0?1.12:0.9)));
+    var cx=e.clientX-rect.left, cy=e.clientY-rect.top;
+    AL.tx=cx-(cx-AL.tx)*(ns/AL.s); AL.ty=cy-(cy-AL.ty)*(ns/AL.s); AL.s=ns; applyAl();
+  },{passive:false});
+})();
+
+document.getElementById('hotPrint').addEventListener('click',function(){
+  if(AL.seenPrint) return;
+  AL.seenPrint=true;
+  document.getElementById('alleyTip').innerHTML='墙上是一排手印，暗红的，一共六个。<br>第七个在门边上，还没干。';
+  try{ knock(); }catch(e){}
+});
+document.getElementById('hotShoe').addEventListener('click',function(){
+  AL.seenShoe=true;
+  document.getElementById('alleyTip').innerHTML='地上一只布鞋，很小，湿的。<br>鞋尖朝着门。';
+});
+document.getElementById('hotDoor').addEventListener('click',function(){
+  if(AL.done) return;
+  if(!AL.seenPrint){
+    document.getElementById('alleyTip').innerHTML='门是绿的，锈的。你先看看墙上。<br>（左边那排手印）';
+    return;
+  }
+  AL.done=true;
+  document.getElementById('alleyTip').textContent='你站在门前。门缝下面有一线光。';
+  knock();
+  setTimeout(function(){ knock(); },1400);
+  setTimeout(function(){ knock(); },3600);
+  setTimeout(function(){
+    show('sLock');
+    document.getElementById('lkMsg').textContent='门后面有人轻轻挪了一下。';
+  },3400);
+});
+
+/* ---------- 6b. 门锁 ---------- */
+var tries=0;
+document.getElementById('lkOk').addEventListener('click',function(){
+  var v=(document.getElementById('lkIn').value||'').replace(/\D/g,'');
+  var m=document.getElementById('lkMsg');
+  if(v==='0314'){
+    m.textContent='锁芯弹了一下。';
+    store('endB','1');
+    setTimeout(function(){
+      show('sDark');
+      document.getElementById('darkW').innerHTML='三下。<br>停。<br>再三下。<br><br>锁开了。<br><br>门里面没有开灯，但你能看见那盏灯——它挂在里面很深的地方，风一吹就晃。<br>有一把小板凳，朝着门。<br>板凳上没有人。<br>可你还是走进去了一步。<br>你没有听见自己的脚步声。';
+      setTimeout(function(){ go('/xiaoxiang/end/b/'); },6200);
+    },900);
+    return;
+  }
+  if(v==='1104'){
+    store('endC','1');
+    setTimeout(function(){
+      show('sDark');
+      document.getElementById('darkW').innerHTML='数字盘转到最后一个数的时候，<br>整条巷子的灯同时暗了一下。<br><br>不是停电。<br>是有人伸手，把开关按了下去。<br><br>门没有开。<br>门里面那盏灯，灭了。';
+      setTimeout(function(){ go('/xiaoxiang/end/c/'); },6000);
+    },900);
+    return;
+  }
+  if(v==='0812'){
+    store('endD','1');
+    setTimeout(function(){
+      show('sDark');
+      document.getElementById('darkW').innerHTML='四个数转到底，锁芯里传出一声很轻的"咔"——<br>不是开锁，是<b>倒带</b>。<br><br>墙上的照片一张接一张地往回收，<br>收到第七张的时候停了一下，<br>像是有人回头看了你一眼。<br><br>然后那天重新开始了。';
+      setTimeout(function(){ go('/xiaoxiang/end/d/'); },6600);
+    },900);
+    return;
+  }
+  if(v.length<4){
+    tries++;
+    m.textContent = tries>=3
+      ? '四位。你只转了 '+(v.length)+' 下。数字盘上有两个位置被磨得发亮——一个在第三个，一个更旧。'
+      : '四位。你只转了 '+(v.length)+' 下。';
+    return;
+  }
+  tries++;
+  if(tries>=5){
+    var ff=document.getElementById('ff');
+    if(ff && !ff.dataset.once){ ff.dataset.once='1'; ff.classList.add('on'); setTimeout(function(){ff.classList.remove('on');},1500); try{toast('有人在门后面看着你转。',2600);}catch(e){} }
+  }
+  if(tries>=6){
+    m.innerHTML='锁没动。<br>数字盘上磨亮的位置不止一组——门牌上的四个，生日上的四个，<br>还有一组更浅的，像是只在某一天被人转过一次。<br><span style="color:#8a6a58">（老照片站的"叠图台"里，两张连拍叠严的那一秒，会多出一个人。）</span>';
+    return;
+  }
+  m.textContent = tries>=4
+    ? '锁没动。数字盘卡在第三个位置，像是不想让你转。旁边那个更旧的位置，一直没被按响过。'
+    : '锁没动。数字盘卡在第三个位置，像是不想让你转。';
+});
+
+/* ---------- 7. 录像 ---------- */
+function playVideo(){
+  var v=document.getElementById('vHelp');
+  v.muted=true; v.loop=false;
+  try{ v.currentTime=0; }catch(e){}
+  var pr=v.play(); if(pr&&pr.catch){ pr.catch(function(){}); }
+  var subs=[
+    '她还在。她说她在一间屋子里。',
+    '她说：别下载它。',
+    '她说：它会把你也变成一张照片。',
+    '她说：门是从里面锁的。钥匙在我手里。',
+    '（画面里有一盏灯，一直在晃。）',
+    '（录像在这里断掉。）'
+  ];
+  var k=0;
+  document.getElementById('vsub').textContent=subs[0];
+  var t1=setInterval(function(){
+    k++; if(k<subs.length){ document.getElementById('vsub').textContent=subs[k]; }
+  },1900);
+  var done=false;
+  function fin(){
+    if(done) return; done=true; clearInterval(t1);
+    store('endA','1');
+    try{ parent.postMessage({t:'endA'},'*'); }catch(e){}
+    go('/xiaoxiang/end/a/');
+  }
+  v.addEventListener('ended',fin);
+  setTimeout(fin,13000);
+  document.getElementById('vskip').addEventListener('click',fin,{once:true});
+}
+</script>
+<div class="faceflash" id="ff"><img src="/xiaoxiang/start/assets/face.jpg" alt=""></div>
+</body>
+</html>

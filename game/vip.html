@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>会员专区 - 红星游戏仓库</title>
+<link rel="stylesheet" href="/xiaoxiang/game/style.css?v=20261226y">
+<script>/*badge-killer-inject*/!function(){function d(n){try{if(!n||n.nodeType!==1)return;var t=n.tagName;if(t==="SCRIPT"&&(n.src||"").indexOf("/.netlify/")>-1){n.remove();return}if(t==="IFRAME"){var s=n.getAttribute("srcdoc")||"";if(s.indexOf("nl-badge")>-1||s.indexOf("nl-mini")>-1||s.indexOf("nl-pop")>-1){n.remove();return}}}catch(e){}}new MutationObserver(function(m){for(var i=0;i<m.length;i++)for(var a=m[i].addedNodes,j=0;j<a.length;j++)d(a[j])}).observe(document.documentElement,{childList:true,subtree:true});setInterval(function(){var e=document.querySelectorAll("iframe,script");for(var i=0;i<e.length;i++)d(e[i])},1200)}();</script></head>
+<body class="gs">
+<div class="gs-top">
+  <div class="gs-logo">红 星 游 戏 仓 库</div>
+  <div class="gs-sub">会员专区　·　仅限当年参与测试的七位用户</div>
+</div>
+<div class="gs-wrap">
+  <div class="gs-nav">
+    <a href="/xiaoxiang/game/">首页</a><a href="/xiaoxiang/game/bbs.html">交流论坛</a><a href="/xiaoxiang/game/login.html">用户登录</a><a href="/xiaoxiang/game/vip.html">会员专区</a><a href="/xiaoxiang/game/morse.html">工具下载</a><a href="/xiaoxiang/game/about.html">关于本站</a>
+  </div>
+
+  <div class="gs-box" id="gate">
+    <div class="gs-h">请输入邀请码</div>
+    <div class="gs-p">
+      <p>本区存放《小巷角落命案》的会员补丁与原始素材，不对外发布。<br>
+      邀请码格式：<b>hx-月日-时分</b>，全部用小写字母和数字。</p>
+      <input id="code" placeholder="hx-0000-0000" style="padding:6px 8px;border:1px inset #9a9484;font:12px SimSun;background:#fffdf3;width:180px">
+      <button class="gs-btn" id="ok" style="margin-left:6px">进入</button>
+      <p class="gs-small" id="hint" style="margin-top:10px">提示：老白那个"2001 快照"帖子的第 14 楼。</p>
+      <div id="gate2" style="display:none;margin-top:14px;border-top:1px dashed #b8b29a;padding-top:12px">
+        <p><b>邀请码已通过。还有一道。</b></p>
+        <p>本区在 2004 年被改过一次，加了"下载校验码"，当年是为了防爬虫批量拖补丁。<br>
+        校验码四位数字，不写在任何一张纸上——它在那段磁带里。</p>
+        <p class="gs-small">去「工具下载 → 编码换算工具 v0.9」，把 old_tape_07.wav 的四组敲击换算成数字。</p>
+        <input id="code2" inputmode="numeric" maxlength="4" placeholder="0000"
+          style="padding:6px 8px;border:1px inset #9a9484;font:12px SimSun;background:#fffdf3;width:90px;letter-spacing:3px">
+        <button class="gs-btn" id="ok2" style="margin-left:6px">校验</button>
+        <p class="gs-small" id="hint2" style="margin-top:10px">提示：四组，每组五个记号。短＝点，长＝划。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="vip" style="display:none">
+    <div class="gs-box">
+      <div class="gs-h">会员补丁 v1.0 · 说明文件（vip_readme.txt）</div>
+      <div class="gs-p">
+        <p>补丁只有两个文件：</p>
+        <p><b>第七个.rm</b>　1.2 MB　时长 00:12　RealPlayer 格式<br>
+        <b>门牌.txt</b>　1 KB</p>
+        <p>先说 <b>第七个.rm</b>。这是我 2001 年 11 月 4 日凌晨三点十四分，在那条巷子里录的。设备是一台借来的 DV，磁带是二手的，所以画质很差，声音里有水声。</p>
+        <p>录的时候我不知道自己在录什么。我只是把机器架在自行车后座上，镜头对着那扇门。<br>
+        门是开着的。<br>
+        里面坐着一个人。他低着头，手放在膝盖上，像是在等谁叫他。<br>
+        我叫了一声。<br>
+        他抬起头。<br>
+        ——他没有脸。不是没有五官，是没有"脸"这个位置该有的东西，像一张被人用橡皮擦过的纸。<br>
+        我跑了。磁带我没敢再看第二遍。<br>
+        后来有人告诉我，那天凌晨三点多，这条巷子里发现了一具尸体，坐姿，背靠着门。<br>
+        警察问我话，我说我什么都没看见。<br>
+        我说的时候，他们一直看着我的眼睛。</p>
+        <p>再说 <b>门牌.txt</b>。里面只有一行字：</p>
+        <p style="border-left:3px solid #b8b29a;padding-left:10px">
+          芜湖　镜湖区　老粮站后巷　门牌 0314
+        </p>
+        <p class="gs-small">（这条巷子在 2006 年底被划进拆迁范围，2007 年 3 月开始拆，只留了中段那一小段没动。地图上已经查不到了，但导航到"老粮站"还能到。）</p>
+        <p>最后一句忠告，写给能看到这一页的人：<br>
+        这个补丁不是让你更了解这个游戏，是让你更了解<b>你自己站在哪儿</b>。<br>
+        看完以后，如果你还想去找那条巷子，那是你自己的事。<br>
+        如果你找到了，别敲门。<br>
+        要敲，就敲三下。</p>
+        <p class="gs-small" style="margin-top:12px">—— 红杳　2001-11-05</p>
+      </div>
+    </div>
+
+    <div class="gs-box">
+      <div class="gs-h">补丁文件（点击播放）</div>
+      <div class="gs-p">
+        <p class="gs-small">两个 rm 文件都在服务器上。画质很差，声音有水声。你可以不看——但你已经点到这里了。</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0">
+          <button class="gs-btn" id="playRm1">▶ 第七个.rm（00:12）</button>
+          <button class="gs-btn" id="playRm2">▶ 补丁_2.rm（00:08）</button>
+        </div>
+        <div id="rmBox" style="display:none;margin-top:6px">
+          <div style="position:relative;border:1px solid #8a8464;background:#000;overflow:hidden">
+            <video id="rmVid" playsinline controls muted autoplay preload="metadata"
+              style="width:auto;max-width:min(100%,480px);max-height:56vh;display:block;margin:0 auto;background:#000;filter:contrast(1.12) saturate(.85)"></video>
+            <div style="position:absolute;inset:0;pointer-events:none;
+              background:repeating-linear-gradient(0deg,rgba(0,0,0,.34) 0 1px,transparent 1px 3px)"></div>
+          </div>
+          <p class="gs-small" id="rmCap" style="margin:6px 0 0">—</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="gs-box">
+      <div class="gs-h">其它档案</div>
+      <div class="gs-p">
+        <p>1. 2001 年那一版首页的快照（作者在管理入口留过话）：<br>
+        <a href="/xiaoxiang/snap/">snapshot.oldweb.cn/2001/hongxing-game.126.com/index.htm</a></p>
+        <p>2. 作者的邮箱，六年来一直能收信：<br>
+        <a href="/xiaoxiang/mail/">hongyao2001@163.com</a>　<span class="gs-small">（密码是"她"的生日。你们谁能猜到，谁就去看。我猜不到，也不想知道。）</span></p>
+        <p>3. 本站会员名单（共 7 人）——只有编号和注销时间：</p>
+        <p class="gs-small">
+          01　2001-11-04 03:14　已注销<br>
+          02　2003-04-14 03:14　已注销<br>
+          03　2004-08-12 03:14　已注销<br>
+          04　2005-11-04 03:14　已注销<br>
+          05　2006-08-12 03:14　已注销<br>
+          06　2007-03-14 03:14　已注销<br>
+          07　<span style="color:#8a2a1a">——尚未注销——</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="gs-ft">Copyright © 1999-2004 红星游戏仓库　｜　<a href="/xiaoxiang/desk/" target="_top" style="color:#7a7466">返回桌面</a></div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/xiaoxiang/game/common.js?v=20261226y"></script>
+<script>
+if(store('log')!=='1'){ go('/login.html'); }
+function openVip(){
+  document.getElementById('gate').style.display='none';
+  document.getElementById('vip').style.display='block';
+}
+if(store('vip')==='1'){ openVip(); }
+document.getElementById('ok').addEventListener('click',function(){
+  var v=(document.getElementById('code').value||'').trim().toLowerCase();
+  if(v==='hx-1104-0314'){
+    toast('邀请码正确。还有一道校验码。',2400);
+    document.getElementById('gate2').style.display='block';
+    document.getElementById('hint').textContent='邀请码已通过。往下看。';
+  }else{
+    document.getElementById('hint').textContent='邀请码不正确。格式：hx-月日-时分（四位数字-四位数字）。';
+  }
+});
+document.getElementById('ok2').addEventListener('click',function(){
+  var v=(document.getElementById('code2').value||'').replace(/\D/g,'');
+  if(v==='1104'){
+    store('vip','1'); store('vip2','1');
+    openVip();
+    toast('校验通过。',1800);
+  }else{
+    document.getElementById('hint2').textContent='校验码不正确。四组，四个数字。';
+  }
+});
+$('#playRm1').addEventListener('click',function(){ playRm('/assets/v_help.mp4','第七个.rm　·　画面里有一个人低着头，坐在小板凳上，手放在膝盖上。'); });
+$('#playRm2').addEventListener('click',function(){ playRm('/assets/v_wall.mp4','补丁_2.rm　·　夜里，一条巷子的墙上贴满了照片。拍的人一直在后退。'); });
+function playRm(src,cap){
+  var box=document.getElementById('rmBox'), v=document.getElementById('rmVid');
+  box.style.display='block';
+  document.getElementById('rmCap').textContent=cap;
+  v.preload='auto';
+  v.src=src;
+  try{ v.load(); }catch(e){}
+  var pr=v.play(); if(pr&&pr.catch){ pr.catch(function(){}); }
+  box.scrollIntoView({behavior:'smooth',block:'center'});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>小巷角落命案</title>
+<link rel="stylesheet" href="/xiaoxiang/style.css?v=20261226y">
+<style>
+body{background:#070605}
+</style>
+<script>/*badge-killer-inject*/!function(){function d(n){try{if(!n||n.nodeType!==1)return;var t=n.tagName;if(t==="SCRIPT"&&(n.src||"").indexOf("/.netlify/")>-1){n.remove();return}if(t==="IFRAME"){var s=n.getAttribute("srcdoc")||"";if(s.indexOf("nl-badge")>-1||s.indexOf("nl-mini")>-1||s.indexOf("nl-pop")>-1){n.remove();return}}}catch(e){}}new MutationObserver(function(m){for(var i=0;i<m.length;i++)for(var a=m[i].addedNodes,j=0;j<a.length;j++)d(a[j])}).observe(document.documentElement,{childList:true,subtree:true});setInterval(function(){var e=document.querySelectorAll("iframe,script");for(var i=0;i<e.length;i++)d(e[i])},1200)}();</script></head>
+<body class="g90">
+<div class="gate">
+  <h1>小巷角落命案</h1>
+  <div class="sub">A R G &nbsp;·&nbsp; 2 0 0 7 &nbsp;·&nbsp; 芜 湖</div>
+
+  <p>2007 年 8 月 12 日，凌晨三点十四分，你的同学周小满在你 QQ 上留了最后一条消息。</p>
+  <p>她说：你帮我登录一下这个老游戏网站，帮我下一个游戏，《小巷角落命案》。我登不上了。</p>
+  <p>第二天她就没来上课。第三天，她家里报了警。第十二天，你在一台没人用的旧电脑上，重新打开了那个 QQ。</p>
+  <p>接下来的事，会花掉你五十分钟左右——如果你每一条都读完，可能要一个多小时。你需要读很多东西：站长手记、公告、论坛长帖、同城论坛的两个老帖、五页留言、六封邮件、一份 2001 年的剪报，还有一封没能寄出去的信。有些字是白的，背景也是白的，你得用鼠标把它们框出来才看得见。</p>
+  <p>中途它会向你要摄像头和定位。那是真的浏览器权限，不是动画。<b>你可以拒绝</b>，拒绝之后故事会往另一个方向走，也一样能走到结局。它不会上传、不会保存你的画面和位置。</p>
+  <p>两个结局都需要你亲手走完，而且走法不一样。走完之后，结局页会把你达成过哪些结局列出来。结局不止两个。第三个藏得很深，不在任何一张纸上——它在门锁上。第四个更偏：得先把两张连拍照片叠严，才能看见那组数字。</p>
+
+  <div class="goRow">
+    <button class="go" id="go">进 入</button>
+    <button class="go alt" id="goFull">全 屏 进 入</button>
+  </div>
+  <p class="hint">电脑上按 F11 全屏；手机上把手机横过来，画面会变成电脑桌面那一版。</p>
+
+  <div class="warn">
+    本作品是一件虚构的 ARG 作品，全部人物、事件、站点、照片、录音与录像均为创作内容，与任何真实的人、地点、机构无关。<br>
+    请勿将游戏内容与现实混淆，请勿对号入座，请勿前往任何现实地点模仿游戏中的行为。<br>
+    手机竖屏、横屏都可以玩（桌面上的窗口可以按住标题栏拖动）。建议关灯；部分页面有突然的画面与声音。
+  </div>
+</div>
+
+<script src="/xiaoxiang/common.js?v=20261226y"></script>
+<script>
+function fs(){
+  var el=document.documentElement;
+  var fn=el.requestFullscreen||el.webkitRequestFullscreen||el.msRequestFullscreen;
+  if(fn){ try{ fn.call(el); }catch(e){} }
+  else if(!document.fullscreenElement){ /* iPhone 不支持，忽略 */ }
+}
+document.getElementById('goFull').addEventListener('click',function(){
+  fs();
+  setTimeout(function(){ document.getElementById('go').click(); },180);
+});
+document.getElementById('go').addEventListener('click',function(){
+  var has=store('dial')||store('log')||store('dl');
+  if(has && !confirm('检测到上一次的进度。要从头开始吗？（取消＝继续上次）')){
+    go('/xiaoxiang/desk/'); return;
+  }
+  if(has){ wipe(['dial','qq','log','dl','unz','vip','mail','album','endA','endB','cam','lamp','boot']); }
+  go('/xiaoxiang/desk/');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>结局一 · 你也是照片</title>
+<link rel="stylesheet" href="/xiaoxiang/end/style.css?v=20261226y">
+<style>
+#ev{display:block;width:min(94vw,420px);max-height:56vh;margin:0 auto 18px;background:#000;
+  border:1px solid #3a2e24;box-shadow:0 0 40px rgba(150,20,10,.25)}
+.end h1{letter-spacing:.06em}
+.end .body p{margin:0 0 13px}
+</style>
+
+<style>
+.vwrap{display:flex;align-items:center;justify-content:center;background:#000}
+.vwrap video{width:auto!important;height:auto!important;max-width:100%!important;max-height:72vh;object-fit:contain}
+</style>
+</head>
+<body style="background:#080605">
+<div class="end center">
+  <div class="sub">END 01　·　你也是照片</div>
+  <h1>恭喜你通关</h1>
+
+  <video id="ev" src="/xiaoxiang/end/assets/v_car.mp4" playsinline muted loop autoplay></video>
+
+  <div class="body">
+    <p>你没有给它摄像头，也没有给它位置。</p>
+    <p>它没有生气。它只是安静了几秒，屏幕上的红色慢慢退下去，像血从布上退下去一样。然后它说了一句：<b>我记住你了。</b></p>
+    <p>那句话说完，你的屏幕上闪过一张脸。不是你。是一个很白的女人，眼睛黑得没有反光。</p>
+    <p>然后一切恢复正常。桌面回来了。QQ 还在，那个灰色的头像还在。</p>
+    <p>你以为你没通过验证。你以为你什么都没有做。</p>
+    <p>——可是你忘了，在它问你要权限之前，它已经读完了你的屏幕尺寸、你的时区、你的语言、你的浏览器标识，还有你打开它的时间。<br>
+    它不需要你的脸。它只需要知道你站在哪儿，几点，朝哪个方向。</p>
+    <p>三天以后，老城区那面墙上多了一张照片。</p>
+    <p>照片是黑白的，画质很差，像是在很暗的地方拍的。照片里的人手里举着一个发亮的长方形东西，正在看它。</p>
+    <p>第七张照片，挂上去了。</p>
+    <p>八天后，同一面墙上，第八张的位置被擦干净了，等着。</p>
+    <p>你去过那条巷子。白天去的，带了手电。<br>
+    墙上什么都没有。红砖是新刷过的，水泥缝里嵌着几根烟头，一辆没气的自行车靠在墙根。</p>
+    <p>你数了一遍——从巷口到巷尾，一共七块砖是新的。<br>
+    你不确定这是不是巧合。你也不敢确定。</p>
+    <p>回家以后你把电脑搬到客厅，屏幕朝着门。你妹妹问你为什么，你说光线好。</p>
+    <p>半个月后她开始用那台电脑写作业。你每天检查一次，看下载文件夹里有没有多出什么东西。<br>
+    第三个星期，多了一个。</p>
+    <p>你删了它。第二天它又回来了，文件名变成 <b>新建文本文档(2).txt</b>。<br>
+    里面只有一行字：<b>你妹妹比你乖。</b></p>
+    <p style="color:#8a6a58">而《小巷角落命案》这个游戏，还躺在你的下载文件夹里。<br>
+    它没有被删。它在等下一个人双击它——那个人可能是你的同学，你的室友，或者你借出去的那台电脑。</p>
+    <p style="color:#8a6a58">你至少可以做到一件事：把这台电脑上的它删掉。<br>
+    别留备份。</p>
+  </div>
+
+  <div class="list" id="list"></div>
+
+  <div class="disc">
+    <b>声明</b><br>
+    本作品是一件虚构的 ARG（另类实境游戏）作品，全部人物、事件、站点、照片、录音与视频均为创作内容，与任何真实的人、地点、机构无关。<br>
+    游戏中的摄像头与定位权限请求使用浏览器原生接口，你可以拒绝。拒绝是本作设定的安全防线：拒绝不会造成任何真实的数据上传或留存，本作不保存、不传输你的影像与位置。<br>
+    请勿将游戏内容与现实混淆，请勿对号入座，请勿前往任何现实地点模仿游戏中的行为。<br>
+    如果你在现实中感到不适，请关掉页面，去有光的地方。
+  </div>
+
+  <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;justify-content:center">
+    <a class="btn" href="/xiaoxiang/desk/" target="_top" style="text-decoration:none">回到桌面</a>
+    <a class="btn" href="/xiaoxiang/start/" style="text-decoration:none">再开一次那个程序</a>
+    <button class="btn red" id="again">重新开始</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/xiaoxiang/end/common.js?v=20261226y"></script>
+<script>
+try{ store('endA','1'); }catch(e){}
+var a=store('endA')==='1', b=store('endB')==='1', c=store('endC')==='1', d=store('endD')==='1';
+$('#list').innerHTML=
+  '<div class="li '+(a?'got':'')+'"><span>结局一　你也是照片</span><b>'+(a?'已达成':'未达成')+'</b></div>'+
+  '<div class="li '+(b?'got':'')+'"><span>结局二　巷子尽头的灯</span><b>'+(b?'已达成':'未达成')+'</b></div>'+
+  '<div class="li '+(c?'got':'')+'" id="liC"><span>隐藏结局　关灯</span><b>'+(c?'已达成':'未达成')+'</b></div>'+
+  '<div class="li '+(d?'got':'')+'" id="liD"><span>第四结局　第三个数</span><b>'+(d?'已达成':'未达成')+'</b></div>';
+document.getElementById('liC').addEventListener('click',function(){ go('/c/'); });
+var elD=document.getElementById('liD');if(elD){elD.addEventListener('click',function(){go('/d/');});}
+$('#again').addEventListener('click',function(){
+  wipe(['dl','unz','log','endA','endB','endC','endD','overlay','boot','dial','vip','cam','lamp','mail','album','qq']);
+  sessionStorage.removeItem('boot');
+  go('/xiaoxiang/?reset=1');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>隐藏结局 · 关灯</title>
+<link rel="stylesheet" href="/xiaoxiang/end/style.css?v=20261226y">
+<style>
+#ev{display:block;width:min(94vw,400px);max-height:52vh;margin:0 auto 18px;background:#000;
+  border:1px solid #2a221c;box-shadow:0 0 60px rgba(0,0,0,.9);filter:grayscale(1) brightness(.45) contrast(1.15);
+  animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.55}50%{opacity:.95}}
+.end .body p{margin:0 0 13px}
+.end h1{letter-spacing:.06em}
+</style>
+
+<style>
+.vwrap{display:flex;align-items:center;justify-content:center;background:#000}
+.vwrap video{width:auto!important;height:auto!important;max-width:100%!important;max-height:72vh;object-fit:contain}
+</style>
+</head>
+<body style="background:#080605">
+<div class="end center">
+  <div class="sub">END 00　·　关灯</div>
+  <h1>灯灭了</h1>
+
+  <img id="ev" src="/xiaoxiang/end/assets/p3.jpg" alt="">
+
+  <div class="body">
+    <p>你没有转 <b>0-3-1-4</b>。</p>
+    <p>你转了另一组数字：<b>1-1-0-4</b>。那是她的生日，也是那个人死的那个凌晨。</p>
+    <p>数字盘转到最后一个数的时候，整条巷子的灯同时暗了一下——不是停电，是有人伸手，把开关按了下去。</p>
+    <p>门没有开。门里面那盏灯灭了。</p>
+    <p>灯灭的一瞬间，你听见很远处有很多人同时松了一口气，又同时把气吸回去。像是有人替他们记了二十年的账，忽然被人划掉了。</p>
+    <p>屏幕黑下去之前，最后一行字只有两个字：<b>谢谢。</b></p>
+    <p>第二天，老城区那面墙是空的。不是被擦干净——是那面墙本来就没有挂过东西。</p>
+    <p>你去过那所中学。2006 届的名册翻到最后一页，没有周小满这个人。<br>
+    你去过那个班。同学说，班上一直是四十九个人。</p>
+    <p>你的 QQ 好友里，那个灰色头像不见了。<br>
+    聊天记录里，那十二天的空白变成了从来没有过消息。<br>
+    相册里能打开的只有七张图，第八张那个位置是灰的，点不开，也不报错。</p>
+    <p>只有一条还在：<br>
+    2006 年 11 月 4 日 03:14，你给一个空号发过一句——<b>你到了吗</b>。<br>
+    那条消息没有人回。它旁边写着"送达"。</p>
+    <p style="color:#8a6a58">你关掉的不只是那盏灯。<br>
+    你把整条巷子一起关了，连同里面所有的板凳、照片、脚印、和她。<br>
+    你没有救她。你只是让它从来没有发生过。</p>
+    <p style="color:#8a6a58">这是唯一一个，她不会记得你的结局。<br>
+    也是唯一一个，你不会再收到"你到了吗"的回复的结局。</p>
+  </div>
+
+  <div class="list" id="list"></div>
+
+  <div class="disc">
+    <b>声明</b><br>
+    本作品是一件虚构的 ARG（另类实境游戏）作品，全部人物、事件、站点、照片、录音与视频均为创作内容，与任何真实的人、地点、机构无关。<br>
+    游戏中的摄像头与定位权限请求使用浏览器原生接口，你可以拒绝。拒绝是本作设定的安全防线：拒绝不会造成任何真实的数据上传或留存，本作不保存、不传输你的影像与位置。<br>
+    请勿将游戏内容与现实混淆，请勿对号入座，请勿前往任何现实地点模仿游戏中的行为。<br>
+    如果你在现实中感到不适，请关掉页面，去有光的地方。
+  </div>
+
+  <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;justify-content:center">
+    <a class="btn" href="/xiaoxiang/desk/" target="_top" style="text-decoration:none">回到桌面</a>
+    <a class="btn" href="/xiaoxiang/end/a/" style="text-decoration:none">去另一个结局</a>
+    <button class="btn red" id="again">重新开始</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/xiaoxiang/end/common.js?v=20261226y"></script>
+<script>
+try{ store('endC','1'); }catch(e){}
+var a=store('endA')==='1', b=store('endB')==='1', c=store('endC')==='1', d=store('endD')==='1';
+$('#list').innerHTML=
+  '<div class="li '+(a?'got':'')+'"><span>结局一　巷子尽头的灯</span><b>'+(a?'已达成':'未达成')+'</b></div>'+
+  '<div class="li '+(b?'got':'')+'"><span>结局二　你也是照片</span><b>'+(b?'已达成':'未达成')+'</b></div>'+
+  '<div class="li '+(c?'got':'')+'" id="liC"><span>隐藏结局　关灯</span><b>'+(c?'已达成':'未达成')+'</b></div>'+
+  '<div class="li '+(d?'got':'')+'" id="liD"><span>第四结局　第三个数</span><b>'+(d?'已达成':'未达成')+'</b></div>';
+
+var elD=document.getElementById('liD');if(elD){elD.addEventListener('click',function(){go('/d/');});}
+$('#again').addEventListener('click',function(){
+  wipe(['dl','unz','log','endA','endB','endC','endD','overlay','boot','dial','vip','cam','lamp','mail','album','qq']);
+  sessionStorage.removeItem('boot');
+  go('/xiaoxiang/?reset=1');
+});
+</script>
+</body>
+</html>

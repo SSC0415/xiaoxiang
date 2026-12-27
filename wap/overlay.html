@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>叠图台 - 老照片</title>
+<link rel="stylesheet" href="/xiaoxiang/wap/style.css?v=20261226y">
+<style>
+.ovbox{position:relative;width:min(94vw,420px);height:min(52vh,340px);margin:6px auto 0;
+  background:#0d0d0b;border:1px solid #4a5a44;overflow:hidden;touch-action:none}
+.ovbox img{position:absolute;left:50%;top:50%;width:104%;transform:translate(-50%,-50%);
+  user-select:none;-webkit-user-drag:none;pointer-events:none}
+#ovTop{opacity:.5}
+.ovbox .ghost{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:#c8382a;
+  font:700 13px/1.5 "SimSun",serif;letter-spacing:.2em;opacity:0;transition:opacity .8s;
+  text-shadow:0 0 10px #6b0d06;pointer-events:none}
+.ovbox.locked .ghost{opacity:1}
+.ovbox .grid{position:absolute;inset:0;background:
+  repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 28px),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 28px);pointer-events:none}
+.ovbar{margin:10px auto 0;width:min(94vw,420px);font-size:11.5px;color:#3a4a34}
+.ovbar input[type=range]{width:100%}
+.tip{font-size:11px;color:#5a6a54;margin:8px 0 0;line-height:1.8}
+</style>
+<script>/*badge-killer-inject*/!function(){function d(n){try{if(!n||n.nodeType!==1)return;var t=n.tagName;if(t==="SCRIPT"&&(n.src||"").indexOf("/.netlify/")>-1){n.remove();return}if(t==="IFRAME"){var s=n.getAttribute("srcdoc")||"";if(s.indexOf("nl-badge")>-1||s.indexOf("nl-mini")>-1||s.indexOf("nl-pop")>-1){n.remove();return}}}catch(e){}}new MutationObserver(function(m){for(var i=0;i<m.length;i++)for(var a=m[i].addedNodes,j=0;j<a.length;j++)d(a[j])}).observe(document.documentElement,{childList:true,subtree:true});setInterval(function(){var e=document.querySelectorAll("iframe,script");for(var i=0;i<e.length;i++)d(e[i])},1200)}();</script></head>
+<body style="background:#c9d2c2">
+<div class="wap">
+  <div class="wap-hd">叠图台　·　wap.oldphoto.cn</div>
+  <div class="wap-bd">
+    <p style="margin:0 0 8px;font-size:11.5px;color:#3a4a34;line-height:1.9">
+      本站 2007 年的一个内测功能：把两张同一秒内拍的连拍照片叠在一起，
+      用肉眼找"多出来的那个人"。<br>
+      314 和 315 是同一次快门的两帧，相差 1 秒。<br>
+      <b>拖着上面那张，把它和下面那张对齐。</b>
+    </p>
+
+    <div class="ovbox" id="ov">
+      <img id="ovBot" src="/xiaoxiang/wap/assets/p3.jpg" alt="314">
+      <img id="ovTop" src="/xiaoxiang/wap/assets/p2.jpg" alt="315">
+      <div class="grid"></div>
+      <div class="ghost" id="ovGhost">…门牌上还有第三个数</div>
+    </div>
+
+    <div class="ovbar">
+      上层透明度 <input type="range" id="ovA" min="0" max="100" value="50">
+      <div class="tip">偏差 <b id="ovD">—</b> px　·　按住图往任意方向拖</div>
+    </div>
+
+    <p class="tip" id="ovMsg">未对齐。</p>
+
+    <div id="ovAfter" style="display:none;margin-top:14px;font-size:12px;color:#2f3a2a;line-height:2">
+      <p style="margin:0 0 10px;border-left:3px solid #7a3a2a;padding-left:8px;color:#6a2a1a">
+        两张叠严的那一秒，画面里多了一个人。<br>
+        她站在周小满侧后方半步，穿着和 314 那张里一样的外套——<b>同一个人，同一件衣服，
+        同一秒里出现了两次</b>。<br>
+        多出来那个她没有脸。脸的位置是一块被曝光抹白的圆。<br>
+        她举着手，手的方向是镜头——像是在按快门。
+      </p>
+      <p style="margin:0 0 10px">
+        曝光区下面浮着一行字，是 314 那张原图的备注栏，被 315 盖住了二十年：<br>
+        <b style="letter-spacing:.3em">0 8 1 2</b>
+      </p>
+      <p style="margin:0 0 10px">
+        8 月 12 号。她在寻人启事上"最后一次被看见"的那天。<br>
+        也是 315 那张照片的上传时间：2007-08-12 03:14。<br>
+        门牌上写的是 0314，生日是 1104，而这一组是第三个数——
+        <b>不是门牌，是那一天</b>。
+      </p>
+      <p style="margin:0 0 10px;color:#6a2a1a">
+        门锁上能转的不是三个数，是四组。<br>
+        0314 让她出来，1104 让她消失，0812——<br>
+        是让<b>那一天</b>重新发生一次。
+      </p>
+      <a href="/xiaoxiang/start/">· 回巷子，站在门前</a>
+    </div>
+
+    <p class="tip" style="margin-top:16px">
+      注：本站只提供叠图，不提供解释。对齐后如果看到"第三个人"，请立即关闭浏览器，
+      并检查显示器背面。——oldphoto 站长
+    </p>
+
+    <a href="/xiaoxiang/wap/">· 返回检索</a>
+    <a href="/xiaoxiang/wap/315.html">· 照片 315</a>
+    <p style="margin-top:22px;font-size:10px;color:#7a8a72">© oldphoto 1999-2007</p>
+  </div>
+</div>
+
+<script src="/xiaoxiang/wap/common.js?v=20261226y"></script>
+<script>
+(function(){
+  var ov=document.getElementById('ov'), top=document.getElementById('ovTop');
+  var dx=38, dy=-26, drag=false, sx=0, sy=0, ox=0, oy=0;
+  function apply(){
+    top.style.transform='translate(-50%,-50%) translate('+dx+'px,'+dy+'px)';
+    var d=Math.round(Math.sqrt(dx*dx+dy*dy));
+    document.getElementById('ovD').textContent=d;
+    var ok=d<=16;
+    ov.classList.toggle('locked',ok);
+    document.getElementById('ovMsg').textContent = ok
+      ? '对齐了。别动。'
+      : (d<60?'快对齐了。':'未对齐。');
+    if(ok && !ov.dataset.done){
+      ov.dataset.done='1';
+      document.getElementById('ovAfter').style.display='block';
+      try{ toast('第三个人。',3000); }catch(e){}
+      try{ store('overlay','1'); }catch(e){}
+    }
+  }
+  function pos(e){
+    var t=e.touches?e.touches[0]:e;
+    return {x:t.clientX,y:t.clientY};
+  }
+  function down(e){ drag=true; var p=pos(e); sx=p.x; sy=p.y; ox=dx; oy=dy; e.preventDefault(); }
+  function move(e){ if(!drag)return; var p=pos(e); dx=ox+(p.x-sx); dy=oy+(p.y-sy);
+    dx=Math.max(-160,Math.min(160,dx)); dy=Math.max(-160,Math.min(160,dy)); apply(); e.preventDefault(); }
+  function up(){ drag=false; }
+  ov.addEventListener('mousedown',down); window.addEventListener('mousemove',move); window.addEventListener('mouseup',up);
+  ov.addEventListener('touchstart',down,{passive:false}); window.addEventListener('touchmove',move,{passive:false}); window.addEventListener('touchend',up);
+  document.getElementById('ovA').addEventListener('input',function(){
+    document.getElementById('ovTop').style.opacity=(this.value/100).toFixed(2);
+    if(this.value>0 && this.value<100) ov.classList.add('blend');
+  });
+  apply();
+})();
+</script>
+</body>
+</html>

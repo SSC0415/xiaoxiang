@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>网易 163 免费邮箱</title>
+<link rel="stylesheet" href="/xiaoxiang/mail/style.css?v=20261226y">
+<script>/*badge-killer-inject*/!function(){function d(n){try{if(!n||n.nodeType!==1)return;var t=n.tagName;if(t==="SCRIPT"&&(n.src||"").indexOf("/.netlify/")>-1){n.remove();return}if(t==="IFRAME"){var s=n.getAttribute("srcdoc")||"";if(s.indexOf("nl-badge")>-1||s.indexOf("nl-mini")>-1||s.indexOf("nl-pop")>-1){n.remove();return}}}catch(e){}}new MutationObserver(function(m){for(var i=0;i<m.length;i++)for(var a=m[i].addedNodes,j=0;j<a.length;j++)d(a[j])}).observe(document.documentElement,{childList:true,subtree:true});setInterval(function(){var e=document.querySelectorAll("iframe,script");for(var i=0;i<e.length;i++)d(e[i])},1200)}();</script></head>
+<body class="ml">
+<div class="ml-top">网 易 1 6 3 免 费 邮 箱　·　2007　·　<a href="/xiaoxiang/desk/" target="_top" style="color:#cfe0f2">返回</a></div>
+<div class="ml-wrap">
+  <div class="ml-login">
+    <h2>用户登录</h2>
+    <p style="font-size:11px;color:#708090;margin:0 0 10px;line-height:1.9">本邮箱空间 3G，支持 POP3 收信。<br>2001 年 9 月注册的老账号，未绑定手机。</p>
+    <input id="u" value="hongyao2001" readonly>
+    <input id="p" placeholder="密码">
+    <button class="gs-btn" id="ok" style="width:100%;padding:7px">登 录</button>
+    <p id="msg" style="font-size:11px;color:#8a2a1a;margin:10px 0 0;line-height:1.9">
+      密码提示：她的生日。<br>
+      <span style="color:#708090">（八位数字，年月日。她不写年份，年份要自己算。）</span>
+    </p>
+  </div>
+</div>
+<script>
+document.getElementById('ok').addEventListener('click',function(){
+  var v=(document.getElementById('p').value||'').replace(/\D/g,'');
+  if(v==='19891104'){ go('/inbox.html'); }
+  else if(v==='1104'){ document.getElementById('msg').innerHTML='少了年份。<span style="color:#708090">她已经十七岁了，往前推。</span>'; }
+  else { document.getElementById('msg').innerHTML='密码错误。<span style="color:#708090">提示：她的生日。年月日八位。</span>'; }
+});
+document.getElementById('p').addEventListener('keydown',function(e){ if(e.key==='Enter') document.getElementById('ok').click(); });
+</script>
+</body>
+</html>

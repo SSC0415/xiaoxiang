@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>编码换算工具 v0.9 - 红星游戏仓库</title>
+<link rel="stylesheet" href="/xiaoxiang/game/style.css?v=20261226y">
+<style>
+.morse{background:#0d0f0b;color:#c8d2b8;min-height:100vh;font:13px/1.9 "SimSun",serif;padding:0}
+.morse .hd{background:#1a2016;border-bottom:1px solid #3a4432;padding:10px 14px;font-size:13px;letter-spacing:.12em;color:#9fae8c}
+.morse .wrap{max-width:760px;margin:0 auto;padding:16px 16px 60px}
+.morse h1{font-size:17px;color:#d8e2c6;letter-spacing:.1em;margin:6px 0 4px}
+.morse h2{font-size:13.5px;color:#b6c49e;margin:22px 0 6px;letter-spacing:.08em;border-left:3px solid #4b5a3c;padding-left:8px}
+.morse p{margin:0 0 10px;color:#aab69a}
+.morse .box{background:#12160f;border:1px solid #333d2a;padding:12px 13px;margin:12px 0}
+.morse .tap{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:14px 0 6px}
+.morse .grp{display:flex;gap:4px;align-items:center;padding:7px 8px;background:#0a0d07;
+  border:1px solid #39442c;border-radius:3px}
+.morse .s{height:6px;background:#a6c08e;border-radius:2px;box-shadow:0 0 6px rgba(150,190,120,.25)}
+.morse .s.dot{width:7px}
+.morse .s.dash{width:22px}
+.morse .gap{width:6px}
+.morse table{border-collapse:collapse;width:100%;margin:8px 0;font-size:12px}
+.morse td,.morse th{border:1px solid #333d2a;padding:4px 6px;text-align:center;color:#a8b494}
+.morse th{background:#181d13;color:#bcc9a6}
+.morse input{background:#0a0d08;border:1px solid #46523a;color:#cfe0b6;padding:6px 8px;font:13px SimSun,serif;letter-spacing:3px;width:120px}
+.morse button{background:#2c3724;border:1px solid #4d5c3e;color:#c9d8b0;padding:6px 14px;font:12px SimSun,serif;cursor:pointer}
+.morse button:hover{background:#3a4830}
+.morse .msg{margin-top:10px;color:#d9a24a;min-height:1.4em}
+.morse .note{font-size:11.5px;color:#7d8a6c;line-height:1.95}
+.morse a{color:#8fae74}
+</style>
+<script>/*badge-killer-inject*/!function(){function d(n){try{if(!n||n.nodeType!==1)return;var t=n.tagName;if(t==="SCRIPT"&&(n.src||"").indexOf("/.netlify/")>-1){n.remove();return}if(t==="IFRAME"){var s=n.getAttribute("srcdoc")||"";if(s.indexOf("nl-badge")>-1||s.indexOf("nl-mini")>-1||s.indexOf("nl-pop")>-1){n.remove();return}}}catch(e){}}new MutationObserver(function(m){for(var i=0;i<m.length;i++)for(var a=m[i].addedNodes,j=0;j<a.length;j++)d(a[j])}).observe(document.documentElement,{childList:true,subtree:true});setInterval(function(){var e=document.querySelectorAll("iframe,script");for(var i=0;i<e.length;i++)d(e[i])},1200)}();</script></head>
+<body>
+<div class="morse">
+  <div class="hd">红星游戏仓库　＞　工具下载　＞　编码换算工具 v0.9（1999）</div>
+  <div class="wrap">
+    <h1>编码换算工具 v0.9</h1>
+    <p class="note">1999 年写的小工具，用来把录音里听到的长短音换算成数字。当年是给《红警》联机测试用的，后来一直没删。<br>
+    2004 年 3 月改过一次，加了"数字表"。作者：hongyao。</p>
+
+    <div class="box">
+      <p style="color:#a4b48e;margin:0 0 8px"><b>载入样本：</b>old_tape_07.wav（2001-11-04　03:14　录于同一条巷子）</p>
+      <div class="tap" id="tap"></div>
+      <p class="note" style="margin:8px 0 0">四组。每组之间的间隔比组内长一点。<br>
+      这是磁带转录时丢了一半高频的版本，所以有的"短"会拖成"中"，有的"长"会断成两段。<br>
+      我数过三遍，结论一样。</p>
+    </div>
+
+    <h2>数字对照表</h2>
+    <table>
+      <tr><th>数字</th><th>记号</th><th>数字</th><th>记号</th></tr>
+      <tr><td>0</td><td>— — — — —</td><td>5</td><td>· · · · ·</td></tr>
+      <tr><td>1</td><td>· — — — —</td><td>6</td><td>— · · · ·</td></tr>
+      <tr><td>2</td><td>· · — — —</td><td>7</td><td>— — · · ·</td></tr>
+      <tr><td>3</td><td>· · · — —</td><td>8</td><td>— — — · ·</td></tr>
+      <tr><td>4</td><td>· · · · —</td><td>9</td><td>— — — — ·</td></tr>
+    </table>
+    <p class="note">（短＝点，长＝划。每组五个记号，不多不少。）</p>
+
+    <h2>换算</h2>
+    <p>把四个数字按顺序填进来：</p>
+    <p><input id="mc" maxlength="4" inputmode="numeric" placeholder="0000"> <button id="mok">换算</button></p>
+    <p class="msg" id="mmsg"></p>
+
+    <h2>关于这个样本</h2>
+    <div class="box">
+      <p>我不记得当年为什么录它。</p>
+      <p>磁带是我从旧货市场买的，上面本来就有东西。我录的时候没有抹掉，所以前面能听到一段别人留下的声音——像是有人在敲一面墙，很轻，很有节奏。</p>
+      <p>后来我把那段敲击单独截出来，放在这个工具里，想看看它到底在说什么。换算出来的四个数字，我写在了下面这个文件的注释里，但那个文件后来被我删了。</p>
+      <p>如果你算出来了，说明你听的方向是对的。</p>
+      <p class="note">—— hongyao　2004-03-14</p>
+    </div>
+
+    <p style="margin-top:26px"><a href="/xiaoxiang/game/">← 返回首页</a>　　<a href="/xiaoxiang/game/bbs.html">交流论坛</a>　　<a href="/xiaoxiang/game/vip.html">会员专区</a></p>
+    <p class="note" style="margin-top:20px">本站工具仅供内部测试使用。请勿用于任何真实通信设备。</p>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/xiaoxiang/game/common.js?v=20261226y"></script>
+<script>
+/* 样本：1104 → ·———— ·———— ————— ····— */
+var SEQ=[
+  ['dot','dash','dash','dash','dash'],
+  ['dot','dash','dash','dash','dash'],
+  ['dash','dash','dash','dash','dash'],
+  ['dot','dot','dot','dot','dash']
+];
+(function(){
+  var box=document.getElementById('tap');
+  SEQ.forEach(function(g,i){
+    var d=document.createElement('div'); d.className='grp';
+    g.forEach(function(t){
+      var s=document.createElement('span'); s.className='s '+t; d.appendChild(s);
+      var g2=document.createElement('span'); g2.className='gap'; d.appendChild(g2);
+    });
+    box.appendChild(d);
+  });
+})();
+document.getElementById('mok').addEventListener('click',function(){
+  var v=(document.getElementById('mc').value||'').replace(/\D/g,'');
+  var m=document.getElementById('mmsg');
+  if(v==='1104'){
+    store('morse','1');
+    m.textContent='换算完成：1104。这个数字在 2001-11-04 出现过很多次。';
+    setTimeout(function(){ m.textContent='换算完成：1104。……会员专区的第二道门，用的是它。'; },2600);
+  }else if(v.length<4){
+    m.textContent='四组，四个数字。再看看。';
+  }else{
+    m.textContent='不对。有一组你多数了一个记号，或者把间隔当成记号了。';
+  }
+});
+</script>
+</body>
+</html>
